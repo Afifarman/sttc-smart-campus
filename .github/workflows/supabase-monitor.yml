@@ -1,0 +1,64 @@
+name: STTC Supabase Database and RLS Monitoring
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: sttc-supabase-monitor
+  cancel-in-progress: true
+
+jobs:
+  database-and-rls:
+    name: Database health and RLS security
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run read-only Supabase checks
+        id: supabase
+        run: node scripts/supabase-health-check.mjs
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF || 'axwbzkneotfyvcnodrbu' }}
+      - name: Open or update a monitoring incident
+        if: failure() && steps.supabase.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "[monitor] STTC Supabase database or RLS security check failed";
+            const { owner, repo } = context.repo;
+            const open = await github.rest.issues.listForRepo({
+              owner, repo, state: "open", per_page: 100,
+            });
+            const existing = open.data.find((issue) =>
+              !issue.pull_request && issue.title === title
+            );
+            const body = [
+              "The scheduled read-only Supabase database/RLS monitoring check failed.",
+              "",
+              "- Workflow: " + context.serverUrl + "/" + owner + "/" + repo + "/actions/runs/" + context.runId,
+              "- Commit: " + context.sha,
+              "- Time: " + new Date().toISOString(),
+              "",
+              "Inspect the workflow log. Verify the SUPABASE_ACCESS_TOKEN secret has the documented advisor_read and project_admin_read permissions. Do not paste tokens into issues or logs.",
+              "",
+              "This automation reports findings only. It does not change database schema, RLS policies, data, project settings, or production deployments."
+            ].join("\\n");
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: existing.number, body,
+              });
+            } else {
+              await github.rest.issues.create({ owner, repo, title, body });
+            }
