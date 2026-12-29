@@ -82,7 +82,7 @@ export default function ErpFoundationPage() {
             <div className="erp-filters" aria-label="Filter modules"><button type="button" className={active === "all" ? "selected" : ""} onClick={() => setActive("all")}>সব বিভাগ · ১০</button>{moduleGroups.map((group) => <button type="button" key={group.id} className={active === group.id ? "selected" : ""} onClick={() => setActive(group.id)}>{group.code}</button>)}</div>
 
             <div className="erp-complete-grid">
-              {filtered.map((group,index) => <details className="erp-domain-card" key={group.id} open={Boolean(query.trim())}>
+              {filtered.map((group) => <details className="erp-domain-card" key={group.id} open={Boolean(query.trim())}>
                 <summary><span className="erp-domain-number">{String(moduleGroups.indexOf(group)+1).padStart(2,"0")}</span><span className="erp-domain-title"><strong>{group.title}</strong><small>{group.en}</small></span><span className="erp-domain-count">{group.features.length} FEATURES</span><span className="erp-domain-toggle">＋</span></summary>
                 <div className="erp-domain-body"><p>{group.description}</p><ul>{group.features.map((feature) => <li key={feature}><span>✓</span>{feature}</li>)}</ul><div className="erp-domain-foot"><span>{group.code} · MODULE BLUEPRINT</span><span>Operational status: Not connected</span></div></div>
               </details>)}
