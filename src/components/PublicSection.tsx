@@ -1,7 +1,7 @@
 import Link from "next/link";
 import BrandMark from "./BrandMark";
 
-type SectionKey = "about" | "courses" | "admission" | "notices" | "results" | "gallery" | "virtual-tour" | "feedback" | "contact";
+export type SectionKey = "about" | "courses" | "admission" | "notices" | "results" | "gallery" | "virtual-tour" | "feedback" | "contact";
 
 const content: Record<SectionKey, {eyebrow:string;title:string;intro:string;items:[string,string][];note:string;cta:string;href:string}> = {
   about: {
