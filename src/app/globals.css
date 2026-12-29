@@ -123,3 +123,26 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--brand-gold);outlin
 @media(prefers-reduced-motion:reduce){.course-card,.button-primary{transition:none}}
 
 .sttc-icon{display:inline-block;width:17px;height:17px;vertical-align:middle;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+
+/* STP platform module pages */
+.portal-page{min-height:100vh;background:#f7f8f6;color:#102c3a}
+.portal-wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.portal-top{background:#102c3a;color:#f7f8f6}
+.portal-top .portal-wrap{height:76px;display:flex;align-items:center;justify-content:space-between}
+.portal-brand{font:800 17px Manrope,Inter,sans-serif;letter-spacing:.08em}
+.portal-brand span{display:block;color:#e7b968;font-size:9px;letter-spacing:.2em;margin-top:3px}
+.portal-back{font-size:13px;color:#d9e6e1}
+.portal-hero{padding:76px 0 66px;background:linear-gradient(135deg,#102c3a,#176b62);color:#fff}
+.portal-eyebrow{font:700 10px Manrope,Inter,sans-serif;letter-spacing:.2em;color:#e7b968}
+.portal-hero h1{font-size:clamp(36px,6vw,58px);margin:20px 0 14px;line-height:1.2}
+.portal-hero p{max-width:760px;color:#e0ebe6;font-size:16px;line-height:1.9;margin:0}
+.portal-content{padding-top:44px;padding-bottom:70px}
+.portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.portal-card{background:#fff;border:1px solid #e2e8e5;border-radius:14px;padding:26px;box-shadow:0 10px 30px rgba(16,44,58,.045);min-width:0}
+.portal-card-mark{font:700 9px Manrope,Inter,sans-serif;letter-spacing:.15em;color:#176b62}
+.portal-card h2{font-size:23px;margin:15px 0 8px}
+.portal-card p{font-size:14px;line-height:1.85;color:#64748b;margin:0 0 18px}
+.portal-status{display:inline-flex;background:#f8f2e6;color:#755d35;padding:7px 10px;border-radius:6px;font-size:11px;line-height:1.5}
+.portal-note{margin-top:25px;padding:18px 20px;border-left:3px solid #e7b968;background:#fff;font-size:13px;line-height:1.8;color:#536575}
+.portal-footer{background:#102c3a;color:#b9c9c4;padding:24px 0;font-size:12px}
+@media(max-width:640px){.portal-wrap{width:calc(100% - 32px)}.portal-top .portal-wrap{height:66px}.portal-hero{padding:54px 0 48px}.portal-hero h1{font-size:36px}.portal-hero p{font-size:14px}.portal-grid{grid-template-columns:1fr}.portal-card{padding:21px}.portal-card h2{font-size:20px}}
