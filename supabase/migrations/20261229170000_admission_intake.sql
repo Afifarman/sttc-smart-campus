@@ -15,6 +15,7 @@ create table if not exists public.admission_applications (
   consent boolean not null check (consent is true),
   status text not null default 'submitted'
     check (status in ('submitted', 'under_review', 'shortlisted', 'rejected', 'enrolled')),
+  submission_day date not null default (timezone('Asia/Dhaka', now())::date),
   created_at timestamptz not null default now()
 );
 
@@ -22,6 +23,8 @@ create index if not exists admission_applications_created_at_idx
   on public.admission_applications(created_at desc);
 create index if not exists admission_applications_phone_idx
   on public.admission_applications(phone, created_at desc);
+create unique index if not exists admission_applications_daily_dedupe_idx
+  on public.admission_applications(phone, course_name, submission_day);
 
 alter table public.admission_applications enable row level security;
 
