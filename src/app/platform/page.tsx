@@ -70,12 +70,12 @@ export default function PlatformPage() {
     <main className="platform-page">
       <header className="platform-hero">
         <div className="platform-wrap">
-          <Link href="/" className="back-link"><Icon name="arrow-left" /> STTC Smart Campus</Link>
+          <Link href="/" className="back-link">← STTC Smart Campus</Link>
           <p className="eyebrow">SUCCESS TECHNICAL TRAINING CENTER · RANGPUR</p>
           <h1>একটি ক্যাম্পাস।<br /><em>সব ডিজিটাল সেবা।</em></h1>
           <p className="lead">STP Website, Student Portal ও Institute ERP—তিনটি পর্যায়ে একটি সমন্বিত, দ্বিভাষিক ও মোবাইল-প্রথম ডিজিটাল প্ল্যাটফর্ম।</p>
           <div className="hero-actions">
-            <a className="primary-action" href="#phases">তিনটি পর্যায় দেখুন <Icon name="arrow-down" /></a>
+            <a className="primary-action" href="#phases">তিনটি পর্যায় দেখুন <Icon name="arrow-right" /></a>
             <Link className="secondary-action" href="/#contact">প্রতিষ্ঠানের সঙ্গে যোগাযোগ</Link>
           </div>
           <div className="hero-meta"><span>3 PHASES</span><span>25+ MODULES</span><span>BN / EN</span><span>FREE-FIRST ARCHITECTURE</span></div>
@@ -102,7 +102,7 @@ export default function PlatformPage() {
       <section className="foundation-section">
         <div className="platform-wrap">
           <p className="eyebrow">PLATFORM FOUNDATIONS</p><h2>শুরু থেকেই যে বিষয়গুলো নিশ্চিত করতে হবে</h2>
-          <div className="foundation-grid">{foundations.map(([title, description]) => <div className="foundation-item" key={title}><Icon name="check-circle" /><div><h3>{title}</h3><p>{description}</p></div></div>)}</div>
+          <div className="foundation-grid">{foundations.map(([title, description]) => <div className="foundation-item" key={title}><span className="foundation-check">✓</span><div><h3>{title}</h3><p>{description}</p></div></div>)}</div>
         </div>
       </section>
 
@@ -145,7 +145,7 @@ export default function PlatformPage() {
         .foundation-section h2{font-size:clamp(26px,3vw,36px);margin:14px 0 28px}
         .foundation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
         .foundation-item{display:flex;gap:13px;padding:18px;background:#fff;border-radius:12px}
-        .foundation-item :global(svg){width:19px;height:19px;color:#176b62;flex:0 0 auto}
+        .foundation-check{width:19px;height:19px;color:#176b62;flex:0 0 auto;font-weight:800}
         .platform-next{display:flex;justify-content:space-between;align-items:center;gap:30px;padding-top:70px;padding-bottom:80px}
         .platform-next>div{max-width:650px}
         @media(max-width:720px){.platform-wrap{width:calc(100% - 36px)}.platform-hero{padding-bottom:54px}.platform-hero .eyebrow{margin-top:54px}.platform-hero .lead{font-size:15px}.hero-meta{gap:14px 20px;margin-top:42px}.platform-intro{grid-template-columns:1fr;gap:18px;padding-top:58px}.phase-card{padding:23px 18px}.phase-card h2{font-size:24px}.module-grid{grid-template-columns:1fr}.foundation-grid{grid-template-columns:1fr;gap:12px}.platform-next{align-items:flex-start;flex-direction:column;padding-top:55px;padding-bottom:60px}}
