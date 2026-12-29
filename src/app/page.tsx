@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MobileMenu from "./MobileMenu";
 
 const highlights = [
   {
@@ -31,14 +32,7 @@ export default function Home() {
           <a href="#about">প্রতিষ্ঠান</a>
           <a className="nav-cta" href="#about">যোগাযোগ</a>
         </div>
-        <details className="mobile-menu">
-          <summary aria-label="মেনু খুলুন">মেনু</summary>
-          <div className="mobile-menu-panel">
-            <a href="#features">সুবিধাসমূহ</a>
-            <a href="#about">প্রতিষ্ঠান</a>
-            <a href="#about">যোগাযোগ</a>
-          </div>
-        </details>
+        <MobileMenu />
       </nav>
 
       <section className="hero wrap">
