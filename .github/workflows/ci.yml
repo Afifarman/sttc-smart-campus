@@ -3,14 +3,12 @@ name: STTC Foundation CI
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: ["fix/restore-nextjs-foundation"]
 
 permissions:
   contents: read
 
 concurrency:
-  group: sttc-ci-${{ github.ref }}
+  group: sttc-ci-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
@@ -29,5 +27,5 @@ jobs:
         run: npm run lint
       - name: TypeScript check
         run: npm run typecheck
-      - name: Production build (validation only)
+      - name: Next.js build
         run: npm run build

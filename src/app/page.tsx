@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const highlights = [
   {
     number: "01",
@@ -20,10 +22,10 @@ export default function Home() {
   return (
     <main>
       <nav className="nav wrap" aria-label="প্রধান নেভিগেশন">
-        <a className="brand" href="/" aria-label="STTC Smart Campus home">
+        <Link className="brand" href="/" aria-label="STTC Smart Campus home">
           <span className="brand-mark">S</span>
           <span>STTC <small>SMART CAMPUS</small></span>
-        </a>
+        </Link>
         <div className="nav-links">
           <a href="#features">সুবিধাসমূহ</a>
           <a href="#about">প্রতিষ্ঠান</a>
@@ -89,7 +91,7 @@ export default function Home() {
       </section>
 
       <footer className="footer wrap">
-        <a className="brand" href="/"><span className="brand-mark">S</span><span>STTC <small>SMART CAMPUS</small></span></a>
+        <Link className="brand" href="/"><span className="brand-mark">S</span><span>STTC <small>SMART CAMPUS</small></span></Link>
         <span>© {new Date().getFullYear()} STTC · Rangpur</span>
         <span>Designed for learning.</span>
       </footer>
