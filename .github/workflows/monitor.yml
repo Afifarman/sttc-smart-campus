@@ -1,0 +1,55 @@
+name: STTC Website Monitoring
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: sttc-website-monitor
+  cancel-in-progress: true
+
+jobs:
+  uptime:
+    name: Public website route health
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Probe public routes
+        id: probe
+        run: node scripts/health-check.mjs
+        env:
+          STTC_MONITOR_BASE_URL: ${{ vars.STTC_MONITOR_BASE_URL || 'https://sttc-smart-campus.vercel.app' }}
+      - name: Open or update a monitoring incident
+        if: failure() && steps.probe.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "[monitor] STTC public website health check failed";
+            const { owner, repo } = context.repo;
+            const open = await github.rest.issues.listForRepo({ owner, repo, state: "open", per_page: 100 });
+            const existing = open.data.find((issue) => !issue.pull_request && issue.title === title);
+            const body = [
+              "The scheduled public-route health check failed.",
+              "",
+              "- Workflow: " + context.serverUrl + "/" + owner + "/" + repo + "/actions/runs/" + context.runId,
+              "- Commit: " + context.sha,
+              "- Time: " + new Date().toISOString(),
+              "",
+              "Review the workflow log for the failing route and response. This automation detects and reports incidents; it does not modify application code or production data."
+            ].join("\\n");
+            if (existing) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body });
+            } else {
+              await github.rest.issues.create({ owner, repo, title, body, labels: ["bug"] });
+            }
