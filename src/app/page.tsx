@@ -4,11 +4,12 @@ import BrandMark from "../components/BrandMark";
 import Icon from "../components/Icon";
 
 const courses = [
-  { name: "Sales Professional", category: "BUSINESS & RETAIL", description: "Customer service, communication and practical retail skills.", image: "course-sales" },
-  { name: "Block Batik & Screen Printing", category: "CREATIVE SKILLS", description: "Explore textile design, printing methods and hands-on production.", image: "course-print" },
-  { name: "Food & Beverage", category: "HOSPITALITY", description: "Build service skills for food and beverage operations.", image: "course-food" },
-  { name: "English for Work", category: "COMMUNICATION", description: "Develop practical English for everyday professional settings.", image: "course-english" },
-  { name: "Retail Sales Operation", category: "BUSINESS & RETAIL", description: "Understand retail operations, product handling and sales practice.", image: "course-retail" }
+  { name: "Retail Sales Operations", category: "BUSINESS & RETAIL", description: "Retail operations, customer care, product handling and sales practice.", image: "course-sales" },
+  { name: "IT Support", category: "ICT & TECHNOLOGY", description: "Computer fundamentals, troubleshooting and IT support practice.", image: "course-english" },
+  { name: "Food & Beverage Production", category: "HOSPITALITY", description: "Food preparation, hygiene and food-service operations.", image: "course-food" },
+  { name: "Plumbing", category: "TECHNICAL TRADES", description: "Pipe fitting, plumbing tools, installation and safety practice.", image: "course-retail" },
+  { name: "Food & Beverage Service", category: "HOSPITALITY", description: "Guest service, table setup and hospitality operations.", image: "course-food" },
+  { name: "Block Batik & Screen Printing", category: "CREATIVE SKILLS", description: "Textile design, printing methods and practical production.", image: "course-print" }
 ];
 
 export default function Home() {
