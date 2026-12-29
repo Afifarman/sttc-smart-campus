@@ -35,10 +35,12 @@ create table if not exists public.erp_user_roles (
   institute_id uuid not null references public.erp_institutes(id),
   user_id uuid not null references auth.users(id) on delete cascade,
   role_key text not null references public.erp_roles(role_key),
+  department_id uuid,
   is_active boolean not null default true,
-  created_at timestamptz not null default now(),
-  unique(institute_id, user_id, role_key)
+  created_at timestamptz not null default now()
 );
+create unique index if not exists erp_user_roles_unique_scope_idx
+  on public.erp_user_roles(institute_id, user_id, role_key, coalesce(department_id, '00000000-0000-0000-0000-000000000000'::uuid));
 
 create table if not exists public.erp_role_permissions (
   role_key text not null references public.erp_roles(role_key) on delete cascade,
@@ -64,6 +66,9 @@ create table if not exists public.erp_records (
   id uuid primary key default gen_random_uuid(),
   institute_id uuid not null references public.erp_institutes(id),
   module_key text not null check (module_key in ('admin','students','courses','nsda','attendance','inventory','finance','stipend','documents','reports')),
+  department_id uuid,
+  assigned_user_id uuid references auth.users(id) on delete set null,
+  subject_user_id uuid references auth.users(id) on delete set null,
   title text not null check (char_length(title) between 1 and 160),
   payload jsonb not null default '{}'::jsonb,
   status text not null default 'active' check (status in ('active','draft','pending','approved','rejected','closed')),
@@ -82,6 +87,9 @@ create table if not exists public.erp_audit_events (
   institute_id uuid not null,
   record_id uuid not null,
   module_key text not null,
+  department_id uuid,
+  assigned_user_id uuid,
+  subject_user_id uuid,
   actor_id uuid,
   action text not null,
   before_data jsonb,
@@ -117,6 +125,37 @@ $$;
 revoke all on function private.erp_has_permission(uuid,text,text) from public, anon;
 grant execute on function private.erp_has_permission(uuid,text,text) to authenticated;
 
+create or replace function private.erp_has_record_permission(
+  _institute_id uuid, _module text, _action text,
+  _department_id uuid, _assigned_user_id uuid, _subject_user_id uuid
+)
+returns boolean
+language sql
+stable
+security definer
+set search_path = pg_catalog, public
+as $
+  select exists (
+    select 1 from public.erp_user_roles ur
+    join public.erp_role_permissions rp on rp.role_key = ur.role_key
+    where ur.user_id = auth.uid() and ur.institute_id = _institute_id
+      and ur.is_active and rp.module_key = _module
+      and case _action when 'read' then rp.can_read when 'create' then rp.can_create
+        when 'update' then rp.can_update when 'delete' then rp.can_delete else false end
+      and (
+        ur.role_key in ('super_admin', 'institute_admin')
+        or (ur.role_key in ('dept_head', 'academic_coordinator')
+            and ur.department_id is not null and ur.department_id = _department_id)
+        or (ur.role_key in ('trainer', 'assessor', 'accounts_officer',
+          'stipend_officer', 'inventory_officer', 'document_officer', 'auditor')
+            and _assigned_user_id = auth.uid())
+        or (ur.role_key = 'trainee' and _subject_user_id = auth.uid())
+      )
+  );
+$;
+revoke all on function private.erp_has_record_permission(uuid,text,text,uuid,uuid,uuid) from public, anon;
+grant execute on function private.erp_has_record_permission(uuid,text,text,uuid,uuid,uuid) to authenticated;
+
 
 -- Enforce immutable tenant identity and distinguish UPDATE from soft-DELETE.
 -- The UI uses archived_at as a reversible-free, audited soft-delete marker.
@@ -125,11 +164,14 @@ returns trigger
 language plpgsql
 security definer
 set search_path = pg_catalog, public
-as $
+as $$
 begin
   if new.id is distinct from old.id
      or new.institute_id is distinct from old.institute_id
      or new.module_key is distinct from old.module_key
+     or new.department_id is distinct from old.department_id
+     or new.assigned_user_id is distinct from old.assigned_user_id
+     or new.subject_user_id is distinct from old.subject_user_id
      or new.created_by is distinct from old.created_by
      or new.created_at is distinct from old.created_at then
     raise exception 'ERP record identity and ownership fields are immutable'
@@ -138,11 +180,11 @@ begin
 
   if old.archived_at is distinct from new.archived_at then
     if old.archived_at is not null or new.archived_at is null
-       or not private.erp_has_permission(old.institute_id, old.module_key, 'delete') then
+       or not private.erp_has_record_permission(old.institute_id, old.module_key, 'delete', old.department_id, old.assigned_user_id, old.subject_user_id) then
       raise exception 'You do not have permission to archive this ERP record'
         using errcode = '42501';
     end if;
-  elsif not private.erp_has_permission(old.institute_id, old.module_key, 'update') then
+  elsif not private.erp_has_record_permission(old.institute_id, old.module_key, 'update', old.department_id, old.assigned_user_id, old.subject_user_id) then
     raise exception 'You do not have permission to update this ERP record'
       using errcode = '42501';
   end if;
@@ -179,8 +221,12 @@ begin
   elsif tg_op = 'INSERT' then new_row := to_jsonb(new); target_row := new;
   else old_row := to_jsonb(old); target_row := old;
   end if;
-  insert into public.erp_audit_events(institute_id,record_id,module_key,actor_id,action,before_data,after_data)
-  values (target_row.institute_id,target_row.id,target_row.module_key,auth.uid(),tg_op,old_row,new_row);
+  insert into public.erp_audit_events(
+    institute_id,record_id,module_key,department_id,assigned_user_id,subject_user_id,
+    actor_id,action,before_data,after_data
+  )
+  values (target_row.institute_id,target_row.id,target_row.module_key,target_row.department_id,
+    target_row.assigned_user_id,target_row.subject_user_id,auth.uid(),tg_op,old_row,new_row);
   if tg_op = 'DELETE' then return old; else return new; end if;
 end;
 $$;
@@ -213,18 +259,31 @@ create policy "erp own role assignments read" on public.erp_user_roles for selec
 
 drop policy if exists "erp records scoped read" on public.erp_records;
 create policy "erp records scoped read" on public.erp_records for select to authenticated
-using (archived_at is null and private.erp_has_permission(institute_id,module_key,'read'));
+using (archived_at is null and private.erp_has_record_permission(institute_id,module_key,'read',department_id,assigned_user_id,subject_user_id));
 drop policy if exists "erp records scoped create" on public.erp_records;
 create policy "erp records scoped create" on public.erp_records for insert to authenticated
-with check (private.erp_has_permission(institute_id,module_key,'create') and created_by=auth.uid() and updated_by=auth.uid());
+with check (
+  private.erp_has_record_permission(institute_id,module_key,'create',department_id,assigned_user_id,subject_user_id)
+  and created_by=auth.uid() and updated_by=auth.uid()
+  and (assigned_user_id is null or assigned_user_id=auth.uid()
+       or exists(select 1 from public.erp_user_roles ur where ur.user_id=auth.uid()
+         and ur.institute_id=institute_id and ur.is_active
+         and ur.role_key in ('super_admin','institute_admin')))
+);
 drop policy if exists "erp records scoped update" on public.erp_records;
 create policy "erp records scoped update" on public.erp_records for update to authenticated
-using (archived_at is null and (private.erp_has_permission(institute_id,module_key,'update') or private.erp_has_permission(institute_id,module_key,'delete')))
-with check ((private.erp_has_permission(institute_id,module_key,'update') or private.erp_has_permission(institute_id,module_key,'delete')) and updated_by=auth.uid());
+using (archived_at is null and (
+  private.erp_has_record_permission(institute_id,module_key,'update',department_id,assigned_user_id,subject_user_id)
+  or private.erp_has_record_permission(institute_id,module_key,'delete',department_id,assigned_user_id,subject_user_id)
+))
+with check ((
+  private.erp_has_record_permission(institute_id,module_key,'update',department_id,assigned_user_id,subject_user_id)
+  or private.erp_has_record_permission(institute_id,module_key,'delete',department_id,assigned_user_id,subject_user_id)
+) and updated_by=auth.uid());
 -- Hard delete is intentionally unavailable. The UI uses audited soft-archive.
 drop policy if exists "erp audit scoped read" on public.erp_audit_events;
 create policy "erp audit scoped read" on public.erp_audit_events for select to authenticated
-using (private.erp_has_permission(institute_id,module_key,'read'));
+using (private.erp_has_record_permission(institute_id,module_key,'read',department_id,assigned_user_id,subject_user_id));
 
 grant select on public.erp_institutes, public.erp_roles, public.erp_user_roles to authenticated;
 grant select, insert, update on public.erp_records to authenticated;
