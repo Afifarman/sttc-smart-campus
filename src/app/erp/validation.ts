@@ -38,7 +38,7 @@ export function validateErpPayload(formData: FormData, fields: readonly ErpValid
       payload[field.key] = value;
     } else if (field.type === "date" && raw !== "") {
       const parsed = new Date(`${raw}T00:00:00.000Z`);
-      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(raw) || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== raw) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(raw) || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== raw) {
         throw new Error(`${field.label} সঠিক তারিখ হতে হবে।`);
       }
       payload[field.key] = raw;
