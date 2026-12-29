@@ -30,13 +30,11 @@ export async function saveErpRecord(formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
   if (!title) throw new Error("রেকর্ডের শিরোনাম আবশ্যক।");
   const payload = readPayload(formData, moduleKey);
-  const { data: membership } = await supabase.from("erp_user_roles").select("institute_id").eq("user_id", user.id).eq("is_active", true).limit(1).single();
-  if (!membership?.institute_id) throw new Error("এই account-এ সক্রিয় STTC ERP role নেই।");
   const id = String(formData.get("id") ?? "").trim();
   const record = { title, payload, updated_by: user.id, status: String(formData.get("record_status") ?? "active") };
   const result = id
-    ? await supabase.from("erp_records").update(record).eq("id", id).eq("module_key", moduleKey).eq("institute_id", membership.institute_id).select("id").single()
-    : await supabase.from("erp_records").insert({ ...record, module_key: moduleKey, institute_id: membership.institute_id, created_by: user.id }).select("id").single();
+    ? await supabase.from("erp_records").update(record).eq("id", id).eq("module_key", moduleKey).select("id").single()
+    : await supabase.from("erp_records").insert({ ...record, module_key: moduleKey, created_by: user.id }).select("id").single();
   if (result.error) throw new Error(result.error.message);
   revalidatePath("/erp");
   revalidatePath(`/erp/${moduleKey}`);
@@ -48,9 +46,7 @@ export async function archiveErpRecord(formData: FormData) {
   const id = String(formData.get("id") ?? "").trim();
   if (!isErpModule(moduleKey) || !id) throw new Error("অবৈধ রেকর্ড।");
   const { supabase, user } = await requireUser();
-  const { data: membership } = await supabase.from("erp_user_roles").select("institute_id").eq("user_id", user.id).eq("is_active", true).limit(1).single();
-  if (!membership?.institute_id) throw new Error("এই account-এ সক্রিয় STTC ERP role নেই।");
-  const { error } = await supabase.from("erp_records").update({ archived_at: new Date().toISOString(), updated_by: user.id }).eq("id", id).eq("module_key", moduleKey).eq("institute_id", membership.institute_id);
+  const { error } = await supabase.from("erp_records").update({ archived_at: new Date().toISOString(), updated_by: user.id }).eq("id", id).eq("module_key", moduleKey);
   if (error) throw new Error(error.message);
   revalidatePath(`/erp/${moduleKey}`);
   redirect(`/erp/${moduleKey}?archived=1`);

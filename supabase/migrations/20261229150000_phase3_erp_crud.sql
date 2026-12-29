@@ -146,7 +146,7 @@ begin
   end if;
   insert into public.erp_audit_events(institute_id,record_id,module_key,actor_id,action,before_data,after_data)
   values (target_row.institute_id,target_row.id,target_row.module_key,auth.uid(),tg_op,old_row,new_row);
-  return coalesce(new,old);
+  if tg_op = 'DELETE' then return old; else return new; end if;
 end;
 $$;
 revoke all on function private.erp_audit_record() from public, anon, authenticated;
