@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,8 +8,11 @@ export const metadata: Metadata = {
   },
   description:
     "Success Technical Training Center, Rangpur — digital campus information and student services.",
-  applicationName: "STTC Smart Campus"
+  applicationName: "STTC Smart Campus",
+  icons: { icon: "/sttc-brand.svg", shortcut: "/sttc-brand.svg" }
 };
+
+export const viewport: Viewport = { themeColor: "#102C3A" };
 
 export default function RootLayout({
   children
