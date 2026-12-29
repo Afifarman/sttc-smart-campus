@@ -22,7 +22,7 @@ export default function Home() {
             <span className="brand-name">STTC <small>SMART CAMPUS</small></span>
           </Link>
           <nav className="desktop-nav" aria-label="প্রধান নেভিগেশন">
-            <Link href="/about">প্রতিষ্ঠান</Link><Link href="/courses">কোর্সসমূহ</Link><Link href="/admission">অনলাইন ভর্তি</Link><Link href="/notices">নোটিশ</Link><Link href="/platform">ডিজিটাল ক্যাম্পাস</Link><Link href="/contact">যোগাযোগ</Link>
+            <Link href="/about">প্রতিষ্ঠান</Link><Link href="/courses">কোর্সসমূহ</Link><Link href="/admission">অনলাইন ভর্তি</Link><Link href="/notices">নোটিশ</Link><Link href="/platform">ডিজিটাল ক্যাম্পাস</Link><Link href="/contact">যোগাযোগ</Link><Link href="/student/login">শিক্ষার্থী লগইন</Link>
           </nav>
           <Link className="header-action" href="/admission">অনলাইন ভর্তি <Icon name="arrow-up-right" /></Link>
           <MobileMenu />
