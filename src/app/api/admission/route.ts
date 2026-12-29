@@ -1,0 +1,89 @@
+import { randomUUID } from "node:crypto";
+import { createClient } from "@supabase/supabase-js";
+import { isAdmissionHoneypotFilled, parseAdmissionPayload } from "@/lib/admission-validation";
+
+export const runtime = "nodejs";
+
+export async function POST(request: Request) {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ ok: false, error: "সঠিক JSON আবেদন পাঠান।" }, { status: 400 });
+  }
+
+  // Quietly accept bot submissions without storing or forwarding them.
+  if (isAdmissionHoneypotFilled(body)) {
+    return Response.json({ ok: true }, { status: 202 });
+  }
+
+  let application;
+  try {
+    application = parseAdmissionPayload(body);
+  } catch (error) {
+    return Response.json({
+      ok: false,
+      error: error instanceof Error ? error.message : "আবেদনের তথ্য যাচাই করা যায়নি।"
+    }, { status: 400 });
+  }
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !supabaseAnonKey) {
+    return Response.json({ ok: false, error: "ভর্তি সেবা সাময়িকভাবে প্রস্তুত নয়। পরে আবার চেষ্টা করুন।" }, { status: 503 });
+  }
+
+  const applicationCode = "STTC-" + new Date().getFullYear() + "-" + randomUUID().slice(0, 8).toUpperCase();
+  const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+
+  const { error: insertError } = await supabase.from("admission_applications").insert({
+    application_code: applicationCode,
+    full_name: application.fullName,
+    phone: application.phone,
+    email: application.email,
+    course_name: application.courseName,
+    preferred_batch: application.preferredBatch,
+    education_level: application.educationLevel,
+    consent: true
+  });
+
+  if (insertError) {
+    // Avoid logging applicant data or database messages that may contain it.
+    console.error("[admission] application insert failed", insertError.code ?? "unknown");
+    return Response.json({ ok: false, error: "আবেদন সংরক্ষণ করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।" }, { status: 503 });
+  }
+
+  let automationStatus: "sent" | "not_configured" | "failed" = "not_configured";
+  const webhookUrl = process.env.N8N_ADMISSION_WEBHOOK_URL;
+  const webhookSecret = process.env.N8N_ADMISSION_WEBHOOK_SECRET;
+
+  if (webhookUrl && webhookSecret) {
+    try {
+      const parsedUrl = new URL(webhookUrl);
+      if (parsedUrl.protocol !== "https:") throw new Error("Webhook must use HTTPS");
+      const response = await fetch(parsedUrl, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-sttc-admission-secret": webhookSecret
+        },
+        body: JSON.stringify({
+          event: "admission.application.submitted",
+          applicationCode,
+          submittedAt: new Date().toISOString(),
+          ...application
+        }),
+        signal: AbortSignal.timeout(5000)
+      });
+      automationStatus = response.ok ? "sent" : "failed";
+      if (!response.ok) console.error("[admission] n8n webhook returned", response.status);
+    } catch {
+      automationStatus = "failed";
+      console.error("[admission] n8n webhook dispatch failed");
+    }
+  }
+
+  return Response.json({ ok: true, applicationCode, automationStatus }, { status: 201 });
+}
