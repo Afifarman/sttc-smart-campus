@@ -1,5 +1,6 @@
 import Link from "next/link";
 import MobileMenu from "./MobileMenu";
+import BrandMark from "../components/BrandMark";
 
 const courses = [
   { name: "Sales Professional", category: "BUSINESS & RETAIL", description: "Customer service, communication and practical retail skills.", image: "course-sales" },
@@ -16,7 +17,7 @@ export default function Home() {
       <header className="site-header">
         <div className="container nav">
           <Link className="brand" href="/" aria-label="STTC Smart Campus home">
-            <span className="brand-seal">S<span>T</span></span>
+            <BrandMark />
             <span className="brand-name">STTC <small>SMART CAMPUS</small></span>
           </Link>
           <nav className="desktop-nav" aria-label="প্রধান নেভিগেশন">
