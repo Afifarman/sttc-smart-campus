@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icon from "../../components/Icon";
+import "./platform.css";
 
 const phases = [
   {
@@ -108,47 +109,7 @@ export default function PlatformPage() {
 
       <section className="platform-next platform-wrap">
         <div><p className="eyebrow">NEXT STEP</p><h2>প্রথমে Phase 1-এর কার্যকর পাবলিক পোর্টাল।</h2><p>এরপর Student Portal এবং Admin ERP-তে একই ডেটা ও অনুমতি-ব্যবস্থা ব্যবহার করে ধাপে ধাপে সম্প্রসারণ।</p></div>
-        <Link href="/#contact" className="primary-action">STTC-এর সঙ্গে যোগাযোগ <Icon name="arrow-up-right" /></Link>
-      </section>
-
-      <style jsx global>{`
-        .platform-page{background:#f7f8f6;color:#102c3a;min-height:100vh}
-        .platform-wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
-        .platform-hero{background:#102c3a;color:#fff;padding:34px 0 76px}
-        .back-link{display:inline-flex;align-items:center;gap:9px;color:#d4e1dc;font-size:13px}
-        .platform-hero .eyebrow{margin-top:76px;color:#e7b968}
-        .platform-hero h1{font-size:clamp(48px,7vw,82px);line-height:1.12;letter-spacing:-.04em;margin:20px 0}
-        .platform-hero h1 em,.platform-intro h2 em{font-style:normal;color:#e7b968}
-        .platform-hero .lead{max-width:650px;color:#d0ddd7;font-size:17px;line-height:1.9}
-        .hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px}
-        .primary-action,.secondary-action{display:inline-flex;align-items:center;gap:12px;padding:14px 18px;border-radius:8px;font-size:13px;font-weight:700}
-        .primary-action{background:#176b62;color:#fff}
-        .secondary-action{border:1px solid #668078;color:#fff}
-        .hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:62px;padding-top:20px;border-top:1px solid #ffffff28;color:#b8cbc3;font:600 10px Manrope,Inter,sans-serif;letter-spacing:.14em}
-        .platform-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding-top:82px;padding-bottom:55px;align-items:end}
-        .platform-page .eyebrow{font:700 10px Manrope,Inter,sans-serif;letter-spacing:.16em;color:#176b62}
-        .platform-intro h2,.platform-next h2{font-size:clamp(30px,4vw,44px);line-height:1.3;margin:16px 0}
-        .platform-intro>p,.platform-next p{font-size:14px;line-height:2;color:#64748b;margin:0}
-        .phase-list{display:grid;gap:24px;padding-bottom:85px}
-        .phase-card{background:#fff;border:1px solid #e2e8e5;border-radius:16px;padding:34px;box-shadow:0 12px 34px #102c3a08}
-        .phase-top{display:flex;align-items:center;gap:15px}
-        .phase-number{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#edf4f1;color:#176b62;font:800 16px Manrope,Inter,sans-serif}
-        .phase-card h2{font-size:29px;margin:22px 0 2px}
-        .phase-en{font:600 12px Manrope,Inter,sans-serif;letter-spacing:.03em;color:#9b7138;margin:0}
-        .phase-summary{color:#64748b;font-size:14px;line-height:1.9;margin:12px 0 25px}
-        .module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid #e8eeeb}
-        .module-item{display:flex;gap:12px;padding:17px 0;border-bottom:1px solid #edf1ef}
-        .module-dot{width:8px;height:8px;border-radius:50%;background:#e7b968;margin-top:7px;flex:0 0 auto}
-        .module-item h3,.foundation-item h3{font-size:15px;margin:0 0 4px}
-        .module-item p,.foundation-item p{font-size:12px;line-height:1.8;color:#64748b;margin:0}
-        .foundation-section{background:#eef1ed;padding:72px 0}
-        .foundation-section h2{font-size:clamp(26px,3vw,36px);margin:14px 0 28px}
-        .foundation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-        .foundation-item{display:flex;gap:13px;padding:18px;background:#fff;border-radius:12px}
-        .foundation-check{width:19px;height:19px;color:#176b62;flex:0 0 auto;font-weight:800}
-        .platform-next{display:flex;justify-content:space-between;align-items:center;gap:30px;padding-top:70px;padding-bottom:80px}
-        .platform-next>div{max-width:650px}
-        @media(max-width:720px){.platform-wrap{width:calc(100% - 36px)}.platform-hero{padding-bottom:54px}.platform-hero .eyebrow{margin-top:54px}.platform-hero .lead{font-size:15px}.hero-meta{gap:14px 20px;margin-top:42px}.platform-intro{grid-template-columns:1fr;gap:18px;padding-top:58px}.phase-card{padding:23px 18px}.phase-card h2{font-size:24px}.module-grid{grid-template-columns:1fr}.foundation-grid{grid-template-columns:1fr;gap:12px}.platform-next{align-items:flex-start;flex-direction:column;padding-top:55px;padding-bottom:60px}}
+        <Link href="/#contact" className="primary-action">STTC-এর সঙ্গে যোগাযোগ <Icon name="arrow-up-right" /></Link>:60px}}
       `}</style>
     </main>
   );
