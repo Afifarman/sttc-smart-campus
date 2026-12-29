@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import "./erp.css";
+import "./crud.css";
 
 type ModuleGroup = {
   id: string;
@@ -65,15 +66,15 @@ export default function ErpFoundationPage() {
         <div className="erp-content">
           <section className="erp-welcome">
             <div><div className="erp-eyebrow">INSTITUTE MANAGEMENT SYSTEM · PHASE 3</div><h1>প্রতিষ্ঠানের সব কার্যক্রম,<br/><em>একটি সমন্বিত প্ল্যাটফর্মে।</em></h1><p>Success Technical Training Center · Rangpur</p></div>
-            <div className="erp-welcome-mark" aria-hidden="true"><span>ST</span><small>SMART CAMPUS</small></div>
+            <div className="erp-welcome-mark" aria-hidden="true"><span>ST</span><small>SMART CAMPUS</small></div><Link className="erp-workspace-entry" href="/erp/workspace">Open Operational Workspace →</Link>
           </section>
 
-          <div className="erp-notice" role="status"><span className="erp-notice-icon">i</span><p><strong>নিরাপদ Feature Preview.</strong> এই সংস্করণে ১০টি বিভাগের পূর্ণ Module Directory ও UI blueprint তৈরি করা হয়েছে। এটি এখনো operational ERP নয়: কোনো বাস্তব শিক্ষার্থী/আর্থিক তথ্য, authentication, database CRUD বা NSDA submission চালু নেই। Role, approval, audit ও database security যাচাইয়ের পর পৃথক ধাপে সেগুলো বাস্তবায়ন হবে।</p></div>
+          <div className="erp-notice" role="status"><span className="erp-notice-icon">i</span><p><strong>নিরাপদ Feature Preview.</strong> এই branch-এ staff sign-in, role-gated workspace এবং ১০টি বিভাগের CRUD UI যুক্ত হয়েছে। Supabase migration ও প্রথম Admin role এখনো আলাদাভাবে অনুমোদন/সেটআপ না হওয়া পর্যন্ত কোনো live database record তৈরি হবে না।</p></div>
 
           <section className="erp-stat-grid" aria-label="Phase 3 module summary">
             <article className="erp-stat"><span>MAIN MODULE GROUPS</span><strong>10</strong><small>আপনার নির্ধারিত ১০টি বিভাগ</small></article>
             <article className="erp-stat"><span>SUB-MODULES</span><strong>{allFeatures}</strong><small>সম্পূর্ণ feature catalogue</small></article>
-            <article className="erp-stat"><span>DATABASE / AUTH</span><strong>—</strong><small>পরবর্তী নিরাপদ ধাপ</small></article>
+            <article className="erp-stat"><span>CRUD MODULES</span><strong>10</strong><small>RLS ও audit ভিত্তিক</small></article>
             <article className="erp-stat"><span>PRODUCTION ACTIONS</span><strong className="erp-stat-off">OFF</strong><small>কোনো live পরিবর্তন নয়</small></article>
           </section>
 
