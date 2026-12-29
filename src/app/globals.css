@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap');
-:root{--ink:#182b32;--muted:#64747a;--green:#24594f;--green-dark:#183f39;--gold:#c58b45;--paper:#fbfaf7;--line:#e8e5de;--white:#fff}
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+:root{--ink:#102c3a;--muted:#64748b;--green:#176b62;--green-dark:#102c3a;--gold:#e7b968;--paper:#f7f8f6;--line:#e2e8e5;--white:#fff;--success:#21865a;--brand-navy:#102c3a;--brand-teal:#176b62;--brand-gold:#e7b968;--brand-cloud:#f7f8f6;--brand-slate:#64748b;--radius-sm:8px;--radius-md:14px;--shadow-soft:0 18px 50px rgba(16,44,58,.09)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'Hind Siliguri','DM Sans',sans-serif}
@@ -92,3 +92,34 @@ h1 em,h2 em{font-style:normal;color:var(--green)}
 @media(max-width:680px){.container{width:calc(100% - 36px)}.topline-inner{height:32px}.topline-en{display:none}.nav{height:72px}.desktop-nav,.header-action{display:none}.mobile-menu{display:block}.hero-grid{grid-template-columns:1fr;gap:35px;padding-top:45px;padding-bottom:45px}.hero-copy{padding:0}h1{font-size:clamp(48px,13vw,68px);margin:22px 0 17px}.hero-description{font-size:14px}.hero-footnote{margin-top:38px}.hero-photo{height:340px}.intro-strip{padding:58px 0}.intro-grid{grid-template-columns:1fr;gap:20px}.intro-grid h2,.section-heading h2,.journey-grid h2{font-size:34px}.intro-grid p{grid-column:auto}.courses-section{padding:70px 0}.section-heading{display:block;margin-bottom:30px}.section-heading>p{margin-top:17px}.course-grid{grid-template-columns:1fr;gap:16px}.course-image{height:220px}.course-info p{min-height:0}.journey-section{padding:65px 0}.journey-grid{grid-template-columns:1fr;gap:30px}.journey-photo{height:260px}.footer-main{grid-template-columns:1fr 1fr;gap:32px 20px}.footer-main>div:first-child{grid-column:1/-1}.footer-bottom{gap:10px;flex-wrap:wrap;font-size:8px}}
 @media(max-width:380px){.container{width:calc(100% - 28px)}.hero-photo{height:285px}.hero-buttons{gap:17px;flex-wrap:wrap}.course-image{height:190px}.footer-main{grid-template-columns:1fr}.footer-main>div:first-child{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* STTC Smart Campus — Professional brand layer */
+body{font-family:'Noto Sans Bengali','Hind Siliguri','Inter',sans-serif;color:var(--brand-navy);background:var(--brand-cloud)}
+.topline,.journey-section,.site-footer{background:var(--brand-navy)}
+.topline{color:#e9f1ee}
+.topline-en,.brand-name,.kicker,.section-index,.course-category,.photo-caption,.hero-footnote,.journey-photo-label,.footer-bottom{font-family:'Manrope','Inter',sans-serif}
+.brand-name{color:var(--brand-navy);letter-spacing:.035em}
+.brand-name small{font-family:'Manrope','Inter',sans-serif;letter-spacing:.16em;color:var(--brand-slate)}
+.brand-mark{width:46px;height:46px;display:block;flex:0 0 auto}
+.brand-mark svg{width:100%;height:100%;display:block}
+h1,h2,h3{font-family:'Hind Siliguri','Noto Sans Bengali','Manrope',sans-serif}
+h1 em,h2 em{color:var(--brand-teal)}
+.kicker,.section-index{color:var(--brand-teal)}
+.kicker-line,.footnote-rule{background:var(--brand-gold)}
+.button-primary{background:var(--brand-teal);border-radius:var(--radius-sm);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.button-primary:hover{background:#12574f;transform:translateY(-2px);box-shadow:0 10px 22px rgba(23,107,98,.2)}
+.button-light{border-radius:var(--radius-sm)}
+.header-action{border-color:#c7d7d1;color:var(--brand-teal);border-radius:var(--radius-sm)}
+.course-card{border-color:var(--line);border-radius:var(--radius-md);overflow:hidden;box-shadow:0 5px 20px rgba(16,44,58,.035);transition:transform .22s ease,box-shadow .22s ease}
+.course-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-soft)}
+.course-info>a{color:var(--brand-teal)}
+.course-category{color:#9b7138}
+.photo-note .note-mark{color:var(--brand-gold)}
+.mobile-menu summary{border-radius:var(--radius-sm)}
+.mobile-menu-panel{border-radius:var(--radius-md);overflow:hidden}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--brand-gold);outline-offset:4px}
+.footer-contact .section-index,.footer-links .section-index{color:var(--brand-gold)}
+@media(prefers-reduced-motion:reduce){.course-card,.button-primary{transition:none}}
+
+.sttc-icon{display:inline-block;width:17px;height:17px;vertical-align:middle;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}

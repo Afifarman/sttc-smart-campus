@@ -1,5 +1,7 @@
 import Link from "next/link";
 import MobileMenu from "./MobileMenu";
+import BrandMark from "../components/BrandMark";
+import Icon from "../components/Icon";
 
 const courses = [
   { name: "Sales Professional", category: "BUSINESS & RETAIL", description: "Customer service, communication and practical retail skills.", image: "course-sales" },
@@ -16,13 +18,13 @@ export default function Home() {
       <header className="site-header">
         <div className="container nav">
           <Link className="brand" href="/" aria-label="STTC Smart Campus home">
-            <span className="brand-seal">S<span>T</span></span>
+            <BrandMark />
             <span className="brand-name">STTC <small>SMART CAMPUS</small></span>
           </Link>
           <nav className="desktop-nav" aria-label="প্রধান নেভিগেশন">
             <a href="#about">প্রতিষ্ঠান</a><a href="#courses">কোর্সসমূহ</a><a href="#journey">ভর্তি প্রক্রিয়া</a><a href="#contact">যোগাযোগ</a>
           </nav>
-          <a className="header-action" href="#contact">ভর্তি সম্পর্কে জানুন <span>↗</span></a>
+          <a className="header-action" href="#contact">ভর্তি সম্পর্কে জানুন <Icon name="arrow-up-right" /></a>
           <MobileMenu />
         </div>
       </header>
@@ -33,7 +35,7 @@ export default function Home() {
             <div className="kicker"><span className="kicker-line" /> দক্ষতা · প্রশিক্ষণ · সম্ভাবনা</div>
             <h1>দক্ষতা শিখুন।<br /><em>নিজের ভবিষ্যৎ</em><br />নিজেই গড়ুন।</h1>
             <p className="hero-description">বাস্তব কাজের উপযোগী দক্ষতা অর্জনের পথে আপনার পাশে Success Technical Training Center, Rangpur.</p>
-            <div className="hero-buttons"><a className="button-primary" href="#courses">আমাদের কোর্স দেখুন <span>→</span></a><a className="button-quiet" href="#about">প্রতিষ্ঠান সম্পর্কে</a></div>
+            <div className="hero-buttons"><a className="button-primary" href="#courses">আমাদের কোর্স দেখুন <Icon name="arrow-right" /></a><a className="button-quiet" href="#about">প্রতিষ্ঠান সম্পর্কে</a></div>
             <div className="hero-footnote"><span className="footnote-rule" /> PRACTICAL LEARNING. REAL-WORLD SKILLS.</div>
           </div>
           <div className="hero-photo" role="img" aria-label="শ্রেণিকক্ষে প্রশিক্ষণ কার্যক্রম">
@@ -53,17 +55,17 @@ export default function Home() {
           <div className="course-grid">
             {courses.map((course, index) => <article className="course-card" key={course.name}>
               <div className={`course-image ${course.image}`} role="img" aria-label={course.name}><span className="course-count">0{index + 1}</span></div>
-              <div className="course-info"><span className="course-category">{course.category}</span><h3>{course.name}</h3><p>{course.description}</p><a href="#contact" aria-label={`${course.name} সম্পর্কে যোগাযোগ করুন`}>বিস্তারিত জানুন <span>↗</span></a></div>
+              <div className="course-info"><span className="course-category">{course.category}</span><h3>{course.name}</h3><p>{course.description}</p><a href="#contact" aria-label={`${course.name} সম্পর্কে যোগাযোগ করুন`}>বিস্তারিত জানুন <Icon name="arrow-up-right" /></a></div>
             </article>)}
           </div>
         </div>
       </section>
 
       <section className="journey-section" id="journey">
-        <div className="container journey-grid"><div><span className="section-index">03 — YOUR NEXT STEP</span><h2>শুরু হোক<br /><em>আপনার নতুন যাত্রা।</em></h2><p>ভর্তি, কোর্সের যোগ্যতা ও প্রয়োজনীয় কাগজপত্র সম্পর্কে জানতে সরাসরি প্রতিষ্ঠানের সঙ্গে যোগাযোগ করুন।</p><a className="button-light" href="#contact">যোগাযোগের তথ্য <span>→</span></a></div><div className="journey-photo" role="img" aria-label="শিক্ষার্থীদের দলগত শেখার পরিবেশ"><div className="journey-photo-label">LEARN TOGETHER · GROW TOGETHER</div></div></div>
+        <div className="container journey-grid"><div><span className="section-index">03 — YOUR NEXT STEP</span><h2>শুরু হোক<br /><em>আপনার নতুন যাত্রা।</em></h2><p>ভর্তি, কোর্সের যোগ্যতা ও প্রয়োজনীয় কাগজপত্র সম্পর্কে জানতে সরাসরি প্রতিষ্ঠানের সঙ্গে যোগাযোগ করুন।</p><a className="button-light" href="#contact">যোগাযোগের তথ্য <Icon name="arrow-right" /></a></div><div className="journey-photo" role="img" aria-label="শিক্ষার্থীদের দলগত শেখার পরিবেশ"><div className="journey-photo-label">LEARN TOGETHER · GROW TOGETHER</div></div></div>
       </section>
 
-      <footer className="site-footer" id="contact"><div className="container footer-main"><div><Link className="brand brand-footer" href="/"><span className="brand-seal">S<span>T</span></span><span className="brand-name">STTC <small>SMART CAMPUS</small></span></Link><p>সাকসেস টেকনিক্যাল ট্রেনিং সেন্টার<br />রংপুর, বাংলাদেশ</p></div><div className="footer-contact"><span className="section-index">GET IN TOUCH</span><h3>প্রশিক্ষণ সম্পর্কে<br />জানতে যোগাযোগ করুন।</h3><p>প্রতিষ্ঠানের ঠিকানা, ফোন নম্বর ও ভর্তি-সংক্রান্ত তথ্য যাচাই করে এখানে প্রকাশ করা হবে।</p></div><div className="footer-links"><span className="section-index">EXPLORE</span><a href="#about">প্রতিষ্ঠান</a><a href="#courses">কোর্সসমূহ</a><a href="#journey">ভর্তি প্রক্রিয়া</a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} STTC · RANGPUR</span><span>MADE FOR LEARNING, WITH CARE.</span></div></footer>
+      <footer className="site-footer" id="contact"><div className="container footer-main"><div><Link className="brand brand-footer" href="/"><BrandMark /><span className="brand-name">STTC <small>SMART CAMPUS</small></span></Link><p>সাকসেস টেকনিক্যাল ট্রেনিং সেন্টার<br />রংপুর, বাংলাদেশ</p></div><div className="footer-contact"><span className="section-index">GET IN TOUCH</span><h3>প্রশিক্ষণ সম্পর্কে<br />জানতে যোগাযোগ করুন।</h3><p>প্রতিষ্ঠানের ঠিকানা, ফোন নম্বর ও ভর্তি-সংক্রান্ত তথ্য যাচাই করে এখানে প্রকাশ করা হবে।</p></div><div className="footer-links"><span className="section-index">EXPLORE</span><a href="#about">প্রতিষ্ঠান</a><a href="#courses">কোর্সসমূহ</a><a href="#journey">ভর্তি প্রক্রিয়া</a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} STTC · RANGPUR</span><span>MADE FOR LEARNING, WITH CARE.</span></div></footer>
     </main>
   );
 }
