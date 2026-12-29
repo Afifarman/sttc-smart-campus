@@ -14,6 +14,7 @@ export default async function ErpModulePage({ params, searchParams }: { params: 
   const query = await searchParams;
   if (!isErpModule(module)) notFound();
   const config = erpModules[module];
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return <main className="erp-crud-shell"><section className="erp-empty-access"><h1>Preview setup required</h1><p>CRUD চালুর আগে Vercel Preview environment-এ Supabase URL ও publishable/anon key যোগ করতে হবে।</p><Link href="/erp/workspace">Workspace</Link></section></main>;
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect(`/erp/login?next=/erp/${module}`);

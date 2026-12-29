@@ -6,8 +6,10 @@ import { signOutErp } from "../login/actions";
 import "../crud.css";
 
 export const metadata = { title: "Operational ERP Workspace" };
+export const dynamic = "force-dynamic";
 
 export default async function ErpWorkspacePage() {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return <main className="erp-crud-shell"><section className="erp-empty-access"><h1>Preview setup required</h1><p>Vercel Preview environment-এ NEXT_PUBLIC_SUPABASE_URL এবং NEXT_PUBLIC_SUPABASE_ANON_KEY যোগ করার পর staff login চালু হবে। কোনো secret key প্রয়োজন নেই।</p><Link href="/erp">Back to overview</Link></section></main>;
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/erp/login");
