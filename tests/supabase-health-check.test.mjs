@@ -25,7 +25,7 @@ test("Supabase checks fail when database is unhealthy", async () => {
   assert.equal(report.database.healthy, false);
 });
 
-test("Supabase checks fail on security advisor ERROR and include RLS findings", async () => {
+test("Supabase checks fail on RLS/security ERROR findings", async () => {
   const fetchImpl = async (url) => String(url).includes("/health")
     ? response([{ name: "db", status: "ACTIVE_HEALTHY", healthy: true }])
     : response({ lints: [
@@ -36,6 +36,15 @@ test("Supabase checks fail on security advisor ERROR and include RLS findings", 
   assert.equal(report.ok, false);
   assert.equal(report.rlsSecurity.errorCount, 1);
   assert.equal(report.rlsSecurity.findings[0].name, "rls_disabled_in_public");
+});
+
+test("Supabase checks also alert on security WARN findings", async () => {
+  const fetchImpl = async (url) => String(url).includes("/health")
+    ? response([{ name: "db", status: "ACTIVE_HEALTHY", healthy: true }])
+    : response({ lints: [{ name: "rls_enabled_no_policy", title: "No policy", level: "WARN", categories: ["SECURITY"], description: "Review policy", remediation: "Review intended access" }] });
+  const report = await runSupabaseChecks({ token: "test-token", fetchImpl });
+  assert.equal(report.ok, false);
+  assert.equal(report.rlsSecurity.warningCount, 1);
 });
 
 test("Supabase checks reject missing credentials and invalid project refs", async () => {
