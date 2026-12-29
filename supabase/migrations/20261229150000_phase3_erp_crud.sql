@@ -119,15 +119,15 @@ as $
         when 'update' then rp.can_update when 'delete' then rp.can_delete else false end
       and (
         ur.role_key in ('super_admin', 'institute_admin')
-        or (ur.role_key in ('dept_head', 'academic_coordinator')
+        or (ur.role_key in ('dept_head', 'academic_coordinator', 'auditor')
             and ur.department_id is not null and ur.department_id = _department_id)
         or (ur.role_key in ('trainer', 'assessor', 'accounts_officer',
-          'stipend_officer', 'inventory_officer', 'document_officer', 'auditor')
+          'stipend_officer', 'inventory_officer', 'document_officer')
             and _assigned_user_id = auth.uid())
         or (ur.role_key = 'trainee' and _subject_user_id = auth.uid())
       )
   );
-$;
+$$;
 revoke all on function private.erp_has_record_permission(uuid,text,text,uuid,uuid,uuid) from public, anon;
 grant execute on function private.erp_has_record_permission(uuid,text,text,uuid,uuid,uuid) to authenticated;
 

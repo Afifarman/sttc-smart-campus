@@ -7,7 +7,7 @@
 - Shared create/read/update/archive workflows with server-side validation.
 - Supabase SSR session cookies; all data calls use the publishable/anon key plus the signed-in user's session. No service-role key is used.
 - Soft-delete is used instead of hard deletion; database trigger writes before/after audit snapshots.
-- RLS checks institute membership, module permission, and row scope on every record query and mutation. Department Head / Academic Coordinator are restricted to their assigned department; Trainer, Assessor, Accounts, Stipend, Inventory, Document Officer and Auditor rows are restricted to records assigned to that user; Trainees can read only student records linked to their Auth user ID.
+- RLS checks institute membership, module permission, and row scope on every record query and mutation. Department Head, Academic Coordinator and Auditor are restricted to their assigned department; Trainer, Assessor, Accounts, Stipend, Inventory and Document Officer are restricted to records assigned to that user; Trainees can read only student records linked to their Auth user ID.
 
 ## Required Preview setup (not performed)
 1. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to Vercel Preview only.
