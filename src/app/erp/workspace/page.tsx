@@ -1,0 +1,21 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createSupabaseServerClient } from "../../../lib/supabase/server";
+import { erpModules, moduleKeys } from "../module-config";
+import { signOutErp } from "../login/actions";
+import "../crud.css";
+
+export const metadata = { title: "Operational ERP Workspace" };
+
+export default async function ErpWorkspacePage() {
+  const supabase = await createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/erp/login");
+  const { data: assignments, error } = await supabase.from("erp_user_roles").select("id, role_key, institute_id").eq("user_id", user.id).eq("is_active", true);
+  if (error || !assignments?.length) return <main className="erp-crud-shell"><section className="erp-empty-access"><h1>ERP access not assigned</h1><p>এই account-এ কোনো active STTC ERP role পাওয়া যায়নি। Institute administrator-এর সঙ্গে যোগাযোগ করুন।</p><form action={signOutErp}><button>Sign out</button></form></section></main>;
+  return <main className="erp-crud-shell">
+    <header className="erp-crud-header"><div><Link href="/erp">← Phase 3 overview</Link><h1>Operational ERP Workspace</h1><p>Signed in as {user.email} · {assignments.map((item) => item.role_key).join(", ")}</p></div><form action={signOutErp}><button className="erp-secondary-button">Sign out</button></form></header>
+    <div className="erp-crud-alert"><strong>Live CRUD workspace:</strong> data is stored in STTC Supabase and protected by Row Level Security. Only synthetic/test data is permitted in Preview. Financial posting, payouts, NSDA submission and document signing are not enabled.</div>
+    <section className="erp-workspace-grid">{moduleKeys.map((key, index) => <Link href={`/erp/${key}`} className="erp-workspace-card" key={key}><span>{String(index + 1).padStart(2, "0")}</span><div><h2>{erpModules[key].title}</h2><p>{erpModules[key].english}</p></div><b>Open →</b></Link>)}</section>
+  </main>;
+}
