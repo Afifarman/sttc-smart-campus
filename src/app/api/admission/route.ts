@@ -12,7 +12,6 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "সঠিক JSON আবেদন পাঠান।" }, { status: 400 });
   }
 
-  // Quietly accept bot submissions without storing or forwarding them.
   if (isAdmissionHoneypotFilled(body)) {
     return Response.json({ ok: true }, { status: 202 });
   }
@@ -50,7 +49,9 @@ export async function POST(request: Request) {
   });
 
   if (insertError) {
-    // Avoid logging applicant data or database messages that may contain it.
+    if (insertError.code === "23505") {
+      return Response.json({ ok: false, error: "এই মোবাইল নম্বর থেকে আজ এই কোর্সে আবেদন জমা হয়েছে।" }, { status: 409 });
+    }
     console.error("[admission] application insert failed", insertError.code ?? "unknown");
     return Response.json({ ok: false, error: "আবেদন সংরক্ষণ করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।" }, { status: 503 });
   }
