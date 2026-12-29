@@ -31,8 +31,7 @@ export async function runSupabaseChecks({
   const healthUrl = new URL(`/v1/projects/${projectRef}/health`, API_BASE);
   healthUrl.searchParams.set("services", "db");
   healthUrl.searchParams.set("timeout_ms", "10000");
-
-  // Supabase documents this Security Advisor endpoint as experimental.
+  // Supabase documents the Security Advisor endpoint as experimental.
   const securityUrl = new URL(`/v1/projects/${projectRef}/advisors/security`, API_BASE);
 
   const [services, security] = await Promise.all([
@@ -49,7 +48,6 @@ export async function runSupabaseChecks({
   const securityFindings = allLints.filter((lint) =>
     Array.isArray(lint.categories) && lint.categories.includes("SECURITY")
   );
-
   const report = {
     checkedAt: new Date().toISOString(),
     projectRef,
@@ -72,8 +70,8 @@ export async function runSupabaseChecks({
       warningCount: securityFindings.filter((lint) => lint.level === "WARN").length,
     },
   };
-
-  report.ok = report.database.healthy && report.rlsSecurity.errorCount === 0;
+  // Alert on WARN and ERROR: every security finding needs human review.
+  report.ok = report.database.healthy && report.rlsSecurity.findings.length === 0;
   return report;
 }
 
