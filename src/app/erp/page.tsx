@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import "./erp.css";
 
@@ -32,10 +33,10 @@ export default function ErpFoundationPage() {
   return (
     <main className="erp-shell">
       <aside className="erp-sidebar">
-        <a className="erp-brand" href="/" aria-label="STTC Smart Campus home">
+        <Link className="erp-brand" href="/" aria-label="STTC Smart Campus home">
           <span className="erp-brand-mark">ST</span>
           <span><strong>STTC</strong><small>SMART CAMPUS</small></span>
-        </a>
+        </Link>
         <div className="erp-side-label">WORKSPACE</div>
         <nav className="erp-nav" aria-label="ERP navigation">
           <a className="active" href="#overview"><span>▦</span> Overview</a>
