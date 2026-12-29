@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   description:
     "Success Technical Training Center, Rangpur — digital campus information and student services.",
   applicationName: "STTC Smart Campus",
+  metadataBase: process.env.VERCEL_PROJECT_PRODUCTION_URL ? new URL(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) : process.env.VERCEL_URL ? new URL(`https://${process.env.VERCEL_URL}`) : undefined,
   icons: { icon: "/sttc-brand.svg", shortcut: "/sttc-brand.svg" }
 };
 
