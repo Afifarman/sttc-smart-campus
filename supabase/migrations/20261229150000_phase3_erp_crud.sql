@@ -80,6 +80,8 @@ create table if not exists public.erp_records (
 );
 
 create index if not exists erp_records_scope_idx on public.erp_records(institute_id,module_key,updated_at desc) where archived_at is null;
+create unique index if not exists erp_student_auth_link_unique_idx
+  on public.erp_records(subject_user_id) where module_key='students' and subject_user_id is not null and archived_at is null;
 create index if not exists erp_user_roles_user_idx on public.erp_user_roles(user_id,institute_id) where is_active;
 
 create table if not exists public.erp_audit_events (
@@ -97,33 +99,6 @@ create table if not exists public.erp_audit_events (
   occurred_at timestamptz not null default now()
 );
 create index if not exists erp_audit_scope_idx on public.erp_audit_events(institute_id,module_key,occurred_at desc);
-
-create or replace function private.erp_has_permission(_institute_id uuid, _module text, _action text)
-returns boolean
-language sql
-stable
-security definer
-set search_path = pg_catalog, public
-as $$
-  select exists (
-    select 1
-    from public.erp_user_roles ur
-    join public.erp_role_permissions rp on rp.role_key = ur.role_key
-    where ur.user_id = auth.uid()
-      and ur.institute_id = _institute_id
-      and ur.is_active
-      and rp.module_key = _module
-      and case _action
-        when 'read' then rp.can_read
-        when 'create' then rp.can_create
-        when 'update' then rp.can_update
-        when 'delete' then rp.can_delete
-        else false
-      end
-  );
-$$;
-revoke all on function private.erp_has_permission(uuid,text,text) from public, anon;
-grant execute on function private.erp_has_permission(uuid,text,text) to authenticated;
 
 create or replace function private.erp_has_record_permission(
   _institute_id uuid, _module text, _action text,
