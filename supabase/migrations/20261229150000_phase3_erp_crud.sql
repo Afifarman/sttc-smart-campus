@@ -127,7 +127,7 @@ as $
         or (ur.role_key = 'trainee' and _subject_user_id = auth.uid())
       )
   );
-$;
+$$;
 revoke all on function private.erp_has_record_permission(uuid,text,text,uuid,uuid,uuid) from public, anon;
 grant execute on function private.erp_has_record_permission(uuid,text,text,uuid,uuid,uuid) to authenticated;
 
