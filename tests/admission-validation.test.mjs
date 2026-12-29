@@ -14,8 +14,12 @@ const valid = {
 
 test("accepts valid admission application and normalizes whitespace", () => {
   assert.deepEqual(parseAdmissionPayload({ ...valid, fullName: "  Rahim   Uddin " }), {
-    ...valid,
-    fullName: "Rahim Uddin"
+    fullName: "Rahim Uddin",
+    phone: valid.phone,
+    email: valid.email,
+    courseName: valid.courseName,
+    preferredBatch: valid.preferredBatch,
+    educationLevel: valid.educationLevel
   });
 });
 
