@@ -1,94 +1,69 @@
 import Link from "next/link";
 import MobileMenu from "./MobileMenu";
 
-const highlights = [
-  {
-    number: "01",
-    title: "শিক্ষার্থী ব্যবস্থাপনা",
-    description: "শিক্ষার্থীর প্রোফাইল, উপস্থিতি ও অগ্রগতি এক জায়গায়।"
-  },
-  {
-    number: "02",
-    title: "কোর্স ও ক্লাস",
-    description: "কোর্স, ক্লাস রুটিন এবং প্রশিক্ষকের তথ্য সহজে পরিচালনা।"
-  },
-  {
-    number: "03",
-    title: "ভর্তি ও আবেদন",
-    description: "অনলাইন ভর্তি আবেদন এবং আবেদন-অবস্থা পর্যবেক্ষণ।"
-  }
+const courses = [
+  { name: "Sales Professional", category: "BUSINESS & RETAIL", description: "Customer service, communication and practical retail skills.", image: "course-sales" },
+  { name: "Block Batik & Screen Printing", category: "CREATIVE SKILLS", description: "Explore textile design, printing methods and hands-on production.", image: "course-print" },
+  { name: "Food & Beverage", category: "HOSPITALITY", description: "Build service skills for food and beverage operations.", image: "course-food" },
+  { name: "English for Work", category: "COMMUNICATION", description: "Develop practical English for everyday professional settings.", image: "course-english" },
+  { name: "Retail Sales Operation", category: "BUSINESS & RETAIL", description: "Understand retail operations, product handling and sales practice.", image: "course-retail" }
 ];
 
 export default function Home() {
   return (
     <main>
-      <nav className="nav wrap" aria-label="প্রধান নেভিগেশন">
-        <Link className="brand" href="/" aria-label="STTC Smart Campus home">
-          <span className="brand-mark">S</span>
-          <span>STTC <small>SMART CAMPUS</small></span>
-        </Link>
-        <div className="nav-links">
-          <a href="#features">সুবিধাসমূহ</a>
-          <a href="#about">প্রতিষ্ঠান</a>
-          <a className="nav-cta" href="#about">যোগাযোগ</a>
+      <div className="topline"><div className="container topline-inner"><span>সাকসেস টেকনিক্যাল ট্রেনিং সেন্টার · রংপুর</span><span className="topline-en">SUCCESS TECHNICAL TRAINING CENTER</span></div></div>
+      <header className="site-header">
+        <div className="container nav">
+          <Link className="brand" href="/" aria-label="STTC Smart Campus home">
+            <span className="brand-seal">S<span>T</span></span>
+            <span className="brand-name">STTC <small>SMART CAMPUS</small></span>
+          </Link>
+          <nav className="desktop-nav" aria-label="প্রধান নেভিগেশন">
+            <a href="#about">প্রতিষ্ঠান</a><a href="#courses">কোর্সসমূহ</a><a href="#journey">ভর্তি প্রক্রিয়া</a><a href="#contact">যোগাযোগ</a>
+          </nav>
+          <a className="header-action" href="#contact">ভর্তি সম্পর্কে জানুন <span>↗</span></a>
+          <MobileMenu />
         </div>
-        <MobileMenu />
-      </nav>
+      </header>
 
-      <section className="hero wrap">
-        <div className="hero-copy">
-          <span className="eyebrow"><span className="pulse" /> DIGITAL CAMPUS PLATFORM</span>
-          <h1>শিক্ষার পথে<br /><em>আরও এক ধাপ</em><br />এগিয়ে।</h1>
-          <p className="lead">Success Technical Training Center-এর জন্য একটি আধুনিক, সহজ ও সমন্বিত স্মার্ট ক্যাম্পাস অভিজ্ঞতা।</p>
-          <div className="hero-actions">
-            <a className="primary-btn" href="#features">প্ল্যাটফর্ম পরিচিতি <span>↗</span></a>
-            <a className="text-link" href="#about">আমাদের সম্পর্কে</a>
+      <section className="hero">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <div className="kicker"><span className="kicker-line" /> দক্ষতা · প্রশিক্ষণ · সম্ভাবনা</div>
+            <h1>দক্ষতা শিখুন।<br /><em>নিজের ভবিষ্যৎ</em><br />নিজেই গড়ুন।</h1>
+            <p className="hero-description">বাস্তব কাজের উপযোগী দক্ষতা অর্জনের পথে আপনার পাশে Success Technical Training Center, Rangpur.</p>
+            <div className="hero-buttons"><a className="button-primary" href="#courses">আমাদের কোর্স দেখুন <span>→</span></a><a className="button-quiet" href="#about">প্রতিষ্ঠান সম্পর্কে</a></div>
+            <div className="hero-footnote"><span className="footnote-rule" /> PRACTICAL LEARNING. REAL-WORLD SKILLS.</div>
           </div>
-          <div className="hero-note"><span className="note-line" /> BANGLA + ENGLISH · BUILT FOR LEARNING</div>
-        </div>
-        <div className="hero-art" role="img" aria-label="Abstract digital campus illustration">
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="glass-card card-top"><span className="mini-icon">✦</span><span>LEARN<br /><b>GROW</b></span></div>
-          <div className="campus-core">
-            <div className="core-ring" />
-            <div className="core-symbol">S</div>
-            <span className="core-caption">SMART<br />CAMPUS</span>
+          <div className="hero-photo" role="img" aria-label="শ্রেণিকক্ষে প্রশিক্ষণ কার্যক্রম">
+            <div className="photo-caption"><span className="caption-number">01 /</span><span>LEARNING THAT MOVES YOU FORWARD</span></div>
+            <div className="photo-note"><span className="note-mark">“</span><span>শেখার প্রতিটি ধাপ<br /><strong>আগামীর প্রস্তুতি।</strong></span></div>
           </div>
-          <div className="glass-card card-bottom"><span className="status-dot" /> ONE CAMPUS<br /><b>CONNECTED</b></div>
-          <div className="art-label">STTC / RANGPUR</div>
         </div>
       </section>
 
-      <section className="ticker" aria-label="STTC learning message"><div>LEARN WITH PURPOSE <span>✳</span> BUILD YOUR FUTURE <span>✳</span> SKILLS FOR TOMORROW <span>✳</span> STTC SMART CAMPUS <span>✳</span></div></section>
+      <section className="intro-strip" id="about">
+        <div className="container intro-grid"><span className="section-index">01 — ABOUT STTC</span><h2>শুধু প্রশিক্ষণ নয়,<br /><em>সামনের পথে প্রস্তুতি।</em></h2><p>রংপুরে অবস্থিত Success Technical Training Center-এ দক্ষতা উন্নয়ন ও ব্যবহারিক শিক্ষাকে গুরুত্ব দিয়ে প্রশিক্ষণ কার্যক্রম পরিচালিত হয়। এই ডিজিটাল ক্যাম্পাস উদ্যোগের লক্ষ্য—প্রতিষ্ঠানের তথ্য ও শিক্ষাসেবা আরও সহজে পৌঁছে দেওয়া।</p></div>
+      </section>
 
-      <section className="features wrap" id="features">
-        <div className="section-heading">
-          <div><span className="eyebrow">THE FOUNDATION</span><h2>একটি ক্যাম্পাস।<br /><em>সম্ভাবনার নতুন দিগন্ত।</em></h2></div>
-          <p>শিক্ষার্থী, প্রশিক্ষক ও প্রশাসনিক কার্যক্রমকে একটি নির্ভরযোগ্য ডিজিটাল প্ল্যাটফর্মে যুক্ত করার ভিত্তি।</p>
-        </div>
-        <div className="feature-grid">
-          {highlights.map((item) => (
-            <article className="feature-card" key={item.number}>
-              <span className="feature-number">{item.number}</span>
-              <div className="feature-arrow" aria-hidden="true">↗</div>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
-          ))}
+      <section className="courses-section" id="courses">
+        <div className="container">
+          <div className="section-heading"><div><span className="section-index">02 — TRAINING PROGRAMMES</span><h2>আপনার আগ্রহের<br /><em>কোর্সটি খুঁজে নিন।</em></h2></div><p>বিভিন্ন পেশাভিত্তিক বিষয়ে প্রশিক্ষণের সুযোগ। কোর্সের ব্যাচ, সময়সূচি ও ভর্তি-সংক্রান্ত বিস্তারিত তথ্য প্রতিষ্ঠানের কাছ থেকে নিশ্চিত করুন।</p></div>
+          <div className="course-grid">
+            {courses.map((course, index) => <article className="course-card" key={course.name}>
+              <div className={`course-image ${course.image}`} role="img" aria-label={course.name}><span className="course-count">0{index + 1}</span></div>
+              <div className="course-info"><span className="course-category">{course.category}</span><h3>{course.name}</h3><p>{course.description}</p><a href="#contact" aria-label={`${course.name} সম্পর্কে যোগাযোগ করুন`}>বিস্তারিত জানুন <span>↗</span></a></div>
+            </article>)}
+          </div>
         </div>
       </section>
 
-      <section className="about wrap" id="about">
-        <div className="about-mark" aria-hidden="true">ST<span>TC</span></div>
-        <div><span className="eyebrow">SUCCESS TECHNICAL TRAINING CENTER</span><h2>দক্ষতা গড়ি,<br /><em>আগামীর পথে চলি।</em></h2><p>রংপুরের STTC-এর শিক্ষা ও প্রশিক্ষণ কার্যক্রমকে আরও সংগঠিত করতে স্মার্ট ক্যাম্পাসের এই ভিত্তি তৈরি করা হচ্ছে।</p></div>
+      <section className="journey-section" id="journey">
+        <div className="container journey-grid"><div><span className="section-index">03 — YOUR NEXT STEP</span><h2>শুরু হোক<br /><em>আপনার নতুন যাত্রা।</em></h2><p>ভর্তি, কোর্সের যোগ্যতা ও প্রয়োজনীয় কাগজপত্র সম্পর্কে জানতে সরাসরি প্রতিষ্ঠানের সঙ্গে যোগাযোগ করুন।</p><a className="button-light" href="#contact">যোগাযোগের তথ্য <span>→</span></a></div><div className="journey-photo" role="img" aria-label="শিক্ষার্থীদের দলগত শেখার পরিবেশ"><div className="journey-photo-label">LEARN TOGETHER · GROW TOGETHER</div></div></div>
       </section>
 
-      <footer className="footer wrap">
-        <Link className="brand" href="/"><span className="brand-mark">S</span><span>STTC <small>SMART CAMPUS</small></span></Link>
-        <span>© {new Date().getFullYear()} STTC · Rangpur</span>
-        <span>Designed for learning.</span>
-      </footer>
+      <footer className="site-footer" id="contact"><div className="container footer-main"><div><Link className="brand brand-footer" href="/"><span className="brand-seal">S<span>T</span></span><span className="brand-name">STTC <small>SMART CAMPUS</small></span></Link><p>সাকসেস টেকনিক্যাল ট্রেনিং সেন্টার<br />রংপুর, বাংলাদেশ</p></div><div className="footer-contact"><span className="section-index">GET IN TOUCH</span><h3>প্রশিক্ষণ সম্পর্কে<br />জানতে যোগাযোগ করুন।</h3><p>প্রতিষ্ঠানের ঠিকানা, ফোন নম্বর ও ভর্তি-সংক্রান্ত তথ্য যাচাই করে এখানে প্রকাশ করা হবে।</p></div><div className="footer-links"><span className="section-index">EXPLORE</span><a href="#about">প্রতিষ্ঠান</a><a href="#courses">কোর্সসমূহ</a><a href="#journey">ভর্তি প্রক্রিয়া</a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} STTC · RANGPUR</span><span>MADE FOR LEARNING, WITH CARE.</span></div></footer>
     </main>
   );
 }
