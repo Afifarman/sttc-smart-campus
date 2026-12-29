@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "../components/public-section.css";
+import "../components/student-portal.css";
 
 export const metadata: Metadata = {
   title: {
