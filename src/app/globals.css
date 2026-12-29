@@ -121,3 +121,5 @@ h1 em,h2 em{color:var(--brand-teal)}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--brand-gold);outline-offset:4px}
 .footer-contact .section-index,.footer-links .section-index{color:var(--brand-gold)}
 @media(prefers-reduced-motion:reduce){.course-card,.button-primary{transition:none}}
+
+.sttc-icon{display:inline-block;width:17px;height:17px;vertical-align:middle;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
