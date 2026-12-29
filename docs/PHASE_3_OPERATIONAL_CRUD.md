@@ -7,7 +7,7 @@
 - Shared create/read/update/archive workflows with server-side validation.
 - Supabase SSR session cookies; all data calls use the publishable/anon key plus the signed-in user's session. No service-role key is used.
 - Soft-delete is used instead of hard deletion; database trigger writes before/after audit snapshots.
-- RLS checks institute membership and role/module permissions on every record query and mutation.
+- RLS checks institute membership, module permission, and row scope on every record query and mutation. Department Head / Academic Coordinator are restricted to their assigned department; Trainer, Assessor, Accounts, Stipend, Inventory, Document Officer and Auditor rows are restricted to records assigned to that user; Trainees can read only student records linked to their Auth user ID.
 
 ## Required Preview setup (not performed)
 1. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to Vercel Preview only.
@@ -29,11 +29,16 @@
 - Reports: report definitions/requests register; live aggregation and file exports are not enabled.
 
 ## Security notes
-- Roles are seeded with least-privilege module permissions.
+- Roles are seeded with least-privilege module permissions and enforced with row-level department / assigned-user / trainee identity scope.
+- Department-scoped role assignments carry `department_id`; record scope columns are immutable after creation.
+- Student records may be linked to an Auth account through the optional `auth_user_id` field. A linked Auth user can read only that trainee's active student record; staff must verify the UUID before linking.
+- The database migration's trigger dollar-quoting defect is corrected in the RLS hardening branch.
 - Hard DELETE is denied; archive uses UPDATE and creates an immutable audit event.
 - Role assignment and first-admin bootstrap are intentionally outside public CRUD.
 - Finance, stipend, NSDA and attendance remain restricted by role policies.
 - Use synthetic Preview records only. No real personal or financial data in Preview.
+- The current Supabase project has no `public` ERP tables and zero Auth users, so live database role impersonation has not yet been run. The Node regression suite checks migration/policy invariants; real JWT role tests require applying the migration to a disposable Supabase development branch and provisioning synthetic Auth users there.
+- Trainer/assessor assignment is record-owner scoped in this generic register; batch-level assignment enforcement requires the future batch/assessment relationship tables and is not claimed by this migration.
 
 ## Not done
 No Supabase migration, Auth user provisioning, live data mutation, merge, main-branch update or Production deployment was performed. CI and Preview must pass before owner acceptance.
