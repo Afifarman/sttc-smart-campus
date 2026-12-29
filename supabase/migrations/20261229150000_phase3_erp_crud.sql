@@ -117,6 +117,41 @@ $$;
 revoke all on function private.erp_has_permission(uuid,text,text) from public, anon;
 grant execute on function private.erp_has_permission(uuid,text,text) to authenticated;
 
+
+-- Enforce immutable tenant identity and distinguish UPDATE from soft-DELETE.
+-- The UI uses archived_at as a reversible-free, audited soft-delete marker.
+create or replace function private.erp_guard_record_mutation()
+returns trigger
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $
+begin
+  if new.id is distinct from old.id
+     or new.institute_id is distinct from old.institute_id
+     or new.module_key is distinct from old.module_key
+     or new.created_by is distinct from old.created_by
+     or new.created_at is distinct from old.created_at then
+    raise exception 'ERP record identity and ownership fields are immutable'
+      using errcode = '42501';
+  end if;
+
+  if old.archived_at is distinct from new.archived_at then
+    if old.archived_at is not null or new.archived_at is null
+       or not private.erp_has_permission(old.institute_id, old.module_key, 'delete') then
+      raise exception 'You do not have permission to archive this ERP record'
+        using errcode = '42501';
+    end if;
+  elsif not private.erp_has_permission(old.institute_id, old.module_key, 'update') then
+    raise exception 'You do not have permission to update this ERP record'
+      using errcode = '42501';
+  end if;
+
+  return new;
+end;
+$;
+revoke all on function private.erp_guard_record_mutation() from public, anon, authenticated;
+
 create or replace function private.erp_touch_record()
 returns trigger
 language plpgsql
@@ -152,6 +187,8 @@ $$;
 revoke all on function private.erp_audit_record() from public, anon, authenticated;
 revoke all on function private.erp_touch_record() from public, anon;
 
+drop trigger if exists erp_records_guard on public.erp_records;
+create trigger erp_records_guard before update on public.erp_records for each row execute function private.erp_guard_record_mutation();
 drop trigger if exists erp_records_touch on public.erp_records;
 create trigger erp_records_touch before update on public.erp_records for each row execute function private.erp_touch_record();
 drop trigger if exists erp_records_audit on public.erp_records;
@@ -182,8 +219,8 @@ create policy "erp records scoped create" on public.erp_records for insert to au
 with check (private.erp_has_permission(institute_id,module_key,'create') and created_by=auth.uid() and updated_by=auth.uid());
 drop policy if exists "erp records scoped update" on public.erp_records;
 create policy "erp records scoped update" on public.erp_records for update to authenticated
-using (archived_at is null and private.erp_has_permission(institute_id,module_key,'update'))
-with check (private.erp_has_permission(institute_id,module_key,'update') and updated_by=auth.uid());
+using (archived_at is null and (private.erp_has_permission(institute_id,module_key,'update') or private.erp_has_permission(institute_id,module_key,'delete')))
+with check ((private.erp_has_permission(institute_id,module_key,'update') or private.erp_has_permission(institute_id,module_key,'delete')) and updated_by=auth.uid());
 -- Hard delete is intentionally unavailable. The UI uses audited soft-archive.
 drop policy if exists "erp audit scoped read" on public.erp_audit_events;
 create policy "erp audit scoped read" on public.erp_audit_events for select to authenticated

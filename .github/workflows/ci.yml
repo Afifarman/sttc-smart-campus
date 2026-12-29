@@ -23,6 +23,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: ERP validation tests
+        run: npm test
       - name: Lint
         run: npm run lint
       - name: TypeScript check
