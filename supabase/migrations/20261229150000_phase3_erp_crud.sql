@@ -166,7 +166,7 @@ begin
 
   return new;
 end;
-$;
+$$;
 revoke all on function private.erp_guard_record_mutation() from public, anon, authenticated;
 
 create or replace function private.erp_touch_record()
