@@ -109,8 +109,7 @@ export default function PlatformPage() {
 
       <section className="platform-next platform-wrap">
         <div><p className="eyebrow">NEXT STEP</p><h2>প্রথমে Phase 1-এর কার্যকর পাবলিক পোর্টাল।</h2><p>এরপর Student Portal এবং Admin ERP-তে একই ডেটা ও অনুমতি-ব্যবস্থা ব্যবহার করে ধাপে ধাপে সম্প্রসারণ।</p></div>
-        <Link href="/#contact" className="primary-action">STTC-এর সঙ্গে যোগাযোগ <Icon name="arrow-up-right" /></Link>:60px}}
-      `}</style>
+        <Link href="/#contact" className="primary-action">STTC-এর সঙ্গে যোগাযোগ <Icon name="arrow-up-right" /></Link>
     </main>
   );
 }
