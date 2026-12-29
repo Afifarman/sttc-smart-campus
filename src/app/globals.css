@@ -123,3 +123,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--brand-gold);outlin
 @media(prefers-reduced-motion:reduce){.course-card,.button-primary{transition:none}}
 
 .sttc-icon{display:inline-block;width:17px;height:17px;vertical-align:middle;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+
+
+.portal-shortcuts{padding:72px 0;background:#eef1ed}.portal-shortcuts-heading{margin-bottom:28px}.portal-shortcuts-heading h2{font-size:clamp(28px,4vw,38px);margin:14px 0}.portal-shortcuts-heading h2 em{font-style:normal;color:#176b62}.portal-shortcuts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.portal-shortcuts-grid a{background:#fff;border:1px solid #e2e8e5;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .2s ease,box-shadow .2s ease}.portal-shortcuts-grid a:hover{transform:translateY(-3px);box-shadow:0 12px 30px #102c3a10}.portal-shortcuts-grid strong{font-size:16px}.portal-shortcuts-grid span{font-size:11px;color:#64748b}@media(max-width:760px){.portal-shortcuts{padding:55px 0}.portal-shortcuts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-shortcuts-grid a{padding:18px}}@media(max-width:380px){.portal-shortcuts-grid{grid-template-columns:1fr}}

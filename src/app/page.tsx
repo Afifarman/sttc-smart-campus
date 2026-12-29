@@ -22,9 +22,9 @@ export default function Home() {
             <span className="brand-name">STTC <small>SMART CAMPUS</small></span>
           </Link>
           <nav className="desktop-nav" aria-label="প্রধান নেভিগেশন">
-            <a href="#about">প্রতিষ্ঠান</a><a href="#courses">কোর্সসমূহ</a><a href="#journey">ভর্তি প্রক্রিয়া</a><Link href="/platform">ডিজিটাল ক্যাম্পাস</Link><a href="#contact">যোগাযোগ</a>
+            <Link href="/about">প্রতিষ্ঠান</Link><Link href="/courses">কোর্সসমূহ</Link><Link href="/admission">অনলাইন ভর্তি</Link><Link href="/notices">নোটিশ</Link><Link href="/platform">ডিজিটাল ক্যাম্পাস</Link><Link href="/contact">যোগাযোগ</Link>
           </nav>
-          <Link className="header-action" href="/platform">ডিজিটাল ক্যাম্পাস <Icon name="arrow-up-right" /></Link>
+          <Link className="header-action" href="/admission">অনলাইন ভর্তি <Icon name="arrow-up-right" /></Link>
           <MobileMenu />
         </div>
       </header>
@@ -61,11 +61,13 @@ export default function Home() {
         </div>
       </section>
 
+
+      <section className="portal-shortcuts"><div className="container"><div className="portal-shortcuts-heading"><span className="section-index">04 — PUBLIC SERVICES</span><h2>প্রয়োজনীয় সেবা, <em>এক জায়গায়।</em></h2></div><div className="portal-shortcuts-grid"><Link href="/notices"><strong>নোটিশ বোর্ড</strong><span>ভর্তি বিজ্ঞপ্তি ও ক্লাস রুটিন ↗</span></Link><Link href="/results"><strong>ফলাফল</strong><span>Assessment ও certificate তথ্য ↗</span></Link><Link href="/virtual-tour"><strong>ল্যাব ট্যুর</strong><span>ক্যাম্পাস ও ব্যবহারিক সুবিধা ↗</span></Link><Link href="/feedback"><strong>অভিযোগ ও পরামর্শ</strong><span>মতামত জানান ↗</span></Link></div></div></section>
       <section className="journey-section" id="journey">
         <div className="container journey-grid"><div><span className="section-index">03 — YOUR NEXT STEP</span><h2>শুরু হোক<br /><em>আপনার নতুন যাত্রা।</em></h2><p>ভর্তি, কোর্সের যোগ্যতা ও প্রয়োজনীয় কাগজপত্র সম্পর্কে জানতে সরাসরি প্রতিষ্ঠানের সঙ্গে যোগাযোগ করুন।</p><a className="button-light" href="#contact">যোগাযোগের তথ্য <Icon name="arrow-right" /></a></div><div className="journey-photo" role="img" aria-label="শিক্ষার্থীদের দলগত শেখার পরিবেশ"><div className="journey-photo-label">LEARN TOGETHER · GROW TOGETHER</div></div></div>
       </section>
 
-      <footer className="site-footer" id="contact"><div className="container footer-main"><div><Link className="brand brand-footer" href="/"><BrandMark /><span className="brand-name">STTC <small>SMART CAMPUS</small></span></Link><p>সাকসেস টেকনিক্যাল ট্রেনিং সেন্টার<br />রংপুর, বাংলাদেশ</p></div><div className="footer-contact"><span className="section-index">GET IN TOUCH</span><h3>প্রশিক্ষণ সম্পর্কে<br />জানতে যোগাযোগ করুন।</h3><p>প্রতিষ্ঠানের ঠিকানা, ফোন নম্বর ও ভর্তি-সংক্রান্ত তথ্য যাচাই করে এখানে প্রকাশ করা হবে।</p></div><div className="footer-links"><span className="section-index">EXPLORE</span><a href="#about">প্রতিষ্ঠান</a><a href="#courses">কোর্সসমূহ</a><a href="#journey">ভর্তি প্রক্রিয়া</a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} STTC · RANGPUR</span><span>MADE FOR LEARNING, WITH CARE.</span></div></footer>
+      <footer className="site-footer" id="contact"><div className="container footer-main"><div><Link className="brand brand-footer" href="/"><BrandMark /><span className="brand-name">STTC <small>SMART CAMPUS</small></span></Link><p>সাকসেস টেকনিক্যাল ট্রেনিং সেন্টার<br />রংপুর, বাংলাদেশ</p></div><div className="footer-contact"><span className="section-index">GET IN TOUCH</span><h3>প্রশিক্ষণ সম্পর্কে<br />জানতে যোগাযোগ করুন।</h3><p>প্রতিষ্ঠানের ঠিকানা, ফোন নম্বর ও ভর্তি-সংক্রান্ত তথ্য যাচাই করে এখানে প্রকাশ করা হবে।</p></div><div className="footer-links"><span className="section-index">EXPLORE</span><Link href="/about">প্রতিষ্ঠান</Link><Link href="/courses">কোর্সসমূহ</Link><Link href="/admission">অনলাইন ভর্তি</Link><Link href="/notices">নোটিশ</Link><Link href="/results">ফলাফল</Link><Link href="/contact">যোগাযোগ</Link></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} STTC · RANGPUR</span><span>MADE FOR LEARNING, WITH CARE.</span></div></footer>
     </main>
   );
 }
