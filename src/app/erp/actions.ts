@@ -27,7 +27,7 @@ export async function saveErpRecord(formData: FormData) {
   const { data: membership } = await supabase.from("erp_user_roles").select("institute_id").eq("user_id", user.id).eq("is_active", true).limit(1).single();
   if (!membership?.institute_id) throw new Error("এই account-এ সক্রিয় STTC ERP role নেই।");
   const id = String(formData.get("id") ?? "").trim();
-  if (id && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) throw new Error("রেকর্ড ID সঠিক নয়।");
+  if (id && !isValidErpRecordId(id)) throw new Error("রেকর্ড ID সঠিক নয়।");
   const recordStatus = String(formData.get("record_status") ?? "active");
   if (!isAllowedErpRecordStatus(recordStatus)) throw new Error("রেকর্ডের status বৈধ নয়।");
   const record = { title, payload, updated_by: user.id, status: recordStatus };
