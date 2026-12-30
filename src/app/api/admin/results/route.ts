@@ -80,7 +80,7 @@ export async function POST(request:NextRequest){
    const regs=[...new Set(rows.map(r=>r.registrationNumber).filter(Boolean))];
    if(regs.length){
     const existingStudents=await sql`SELECT registration_number,full_name FROM public.result_students WHERE upper(registration_number) IN (${sql.join(regs.map(v=>sql`${v}`),sql`, `)})`;
-    const existingResults=await sql`SELECT s.registration_number,r.exam_name,r.exam_year FROM public.results r JOIN public.result_students s ON s.id=r.student_id WHERE upper(s.registration_number) IN (${sql.join(regs.map(v=>sql`${v}`),sql`, `)})`;
+    const existingResults=await sql`SELECT s.registration_number,r.exam_name,r.exam_year,r.certificate_number FROM public.results r JOIN public.result_students s ON s.id=r.student_id WHERE upper(s.registration_number) IN (${sql.join(regs.map(v=>sql`${v}`),sql`, `)})`; const existingCertificates=new Set(existingResults.map(r=>String(r.certificate_number??'').toLowerCase()).filter(Boolean));
     const names=new Map(existingStudents.map(r=>[String(r.registration_number).toUpperCase(),String(r.full_name).toLowerCase()]));
     const keys=new Set(existingResults.map(r=>[String(r.registration_number).toUpperCase(),String(r.exam_name).toLowerCase(),Number(r.exam_year)].join("|")));
     for(const row of rows){if(row.validationErrors.length)continue;const oldName=names.get(row.registrationNumber);if(oldName&&oldName!==row.fullName.toLowerCase())row.validationErrors.push("এই Registration Number-এর বিদ্যমান Student Name-এর সঙ্গে মিল নেই।");if(keys.has([row.registrationNumber,row.examName.toLowerCase(),row.examYear].join("|")))row.validationErrors.push("এই শিক্ষার্থী ও পরীক্ষার ফলাফল Database-এ আগে থেকেই আছে।");if(row.validationErrors.length)row.status="invalid";}
