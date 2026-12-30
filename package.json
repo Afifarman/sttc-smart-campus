@@ -20,7 +20,7 @@
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "exceljs": "^4.4.0"
+    "exceljs": "4.4.0"
   },
   "devDependencies": {
     "@types/node": "latest",
