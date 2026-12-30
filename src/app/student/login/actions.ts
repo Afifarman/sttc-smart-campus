@@ -34,7 +34,7 @@ export async function signInStudent(formData: FormData) {
   }
 
   const { data: { user } } = await supabase.auth.getUser();
-  const linkedTraineeId = String(user?.user_metadata?.trainee_id ?? "").trim().toUpperCase();
+  const linkedTraineeId = String(user?.app_metadata?.trainee_id ?? "").trim().toUpperCase();
 
   if (!user || linkedTraineeId !== traineeId) {
     await supabase.auth.signOut();
