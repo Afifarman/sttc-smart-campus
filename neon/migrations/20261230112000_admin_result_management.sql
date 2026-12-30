@@ -153,4 +153,3 @@ GRANT USAGE, SELECT ON SEQUENCE public.result_audit_log_id_seq TO sttc_results_p
 GRANT SELECT, INSERT, UPDATE ON public.result_students, public.results TO sttc_results_preview_admin;
 GRANT EXECUTE ON FUNCTION private.approve_result_import_batch(uuid,text,text) TO sttc_results_preview_admin;
 GRANT EXECUTE ON FUNCTION private.publish_result_import_batch(uuid,text,text) TO sttc_results_preview_admin;
-GRANT SELECT ON public.result_import_batches, public.result_import_rows, public.result_audit_log TO sttc_results_preview_reader;
