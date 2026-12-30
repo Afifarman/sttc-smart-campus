@@ -1,6 +1,8 @@
 import ExcelJS from "exceljs";
 import { Readable } from "node:stream";
-function normalizeImportHeader(value: unknown): string {\n  return String(value ?? "").replace(/^\\uFEFF/, "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");\n}
+function normalizeImportHeader(value: unknown): string {
+  return String(value ?? "").replace(/^\uFEFF/, "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+}
 
 const MAX_BYTES = 4 * 1024 * 1024;
 const MAX_ROWS = 5000;
