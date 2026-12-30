@@ -26,6 +26,9 @@ test("Preview Admin cannot directly mutate result, staging or audit tables", () 
 
 test("workflow functions reject caller-selected privileged staging states", () => {
   assert.match(migration, /x\.status NOT IN \('pending_review', 'invalid'\)/i);
+  assert.match(migration, /x\.status = 'pending_review' AND jsonb_array_length\(x\.validation_errors\) <> 0/i);
+  assert.match(migration, /x\.status = 'invalid' AND jsonb_array_length\(x\.validation_errors\) = 0/i);
+  assert.match(migration, /x\.outcome NOT IN \('PASS', 'FAIL'\)/i);
   assert.match(migration, /'review_required', total_count, valid_count, invalid_count/i);
   assert.match(migration, /CREATE OR REPLACE FUNCTION private\.reject_result_import_batch/i);
   assert.match(migration, /batch_status NOT IN \('review_required', 'approved'\)/i);
