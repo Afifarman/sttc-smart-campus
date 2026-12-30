@@ -1,3 +1,4 @@
+import "../../components/notice-board.css";
 import { createSupabaseServerClient } from "../../lib/supabase/server";
 import NoticeBoard, { type PublicNotice } from "../../components/NoticeBoard";
 
