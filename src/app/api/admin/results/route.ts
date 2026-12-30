@@ -100,9 +100,7 @@ export async function POST(request:NextRequest){
   if(!batch)return json({success:false,message:"Import Batch পাওয়া যায়নি।"},404);
   if(action==="approve"){
    if(batch.status!=="review_required"||Number(batch.invalid_rows)!==0||Number(batch.valid_rows)!==Number(batch.total_rows)||Number(batch.total_rows)===0)return json({success:false,message:"সব row বৈধ হতে হবে। Invalid row সংশোধন করে নতুন ফাইল Import করুন।"},409);
-   await sql`UPDATE public.result_import_rows SET status='approved' WHERE batch_id=${batchId} AND status='pending_review'`;
-   await sql`UPDATE public.result_import_batches SET status='approved',reviewed_at=now() WHERE id=${batchId}`;
-   await sql`INSERT INTO public.result_audit_log(batch_id,actor_id,actor_email,action,details) VALUES(${batchId}::uuid,${auth.user.id},${auth.user.email??null},'APPROVE',${JSON.stringify({approvedRows:Number(batch.total_rows)})}::jsonb)`;
+   await sql`SELECT private.approve_result_import_batch(${batchId}::uuid,${auth.user.id},${auth.user.email??""}) AS approved_count`;
    return json({success:true,message:"Import Batch অনুমোদিত হয়েছে। Publish করার আগে আবার যাচাই করুন।"});
   }
   if(action==="reject"){
