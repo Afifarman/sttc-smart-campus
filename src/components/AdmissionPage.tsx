@@ -8,7 +8,7 @@ const nav: [string, string][] = [
   ["/gallery", "গ্যালারি"], ["/feedback", "অভিযোগ"], ["/contact", "যোগাযোগ"]
 ];
 
-export default function AdmissionPage() {
+export default function AdmissionPage({ selectedCourse = "" }: { selectedCourse?: string }) {
   return (
     <main className="public-shell">
       <header className="public-header">
@@ -27,7 +27,7 @@ export default function AdmissionPage() {
         </div>
       </section>
       <section className="public-content public-container">
-        <AdmissionForm />
+        <AdmissionForm initialCourse={selectedCourse} />
         <aside className="public-note">
           <strong>গুরুত্বপূর্ণ তথ্য</strong>
           <p>আবেদন জমা দেওয়া ভর্তি নিশ্চিতকরণ নয়। আবেদন যাচাইয়ের পর STTC অফিস আপনার সঙ্গে যোগাযোগ করবে। এই ফর্মে NID, জন্ম নিবন্ধন বা সনদের কপি পাঠাবেন না; নিরাপদ ডকুমেন্ট আপলোড ব্যবস্থা আলাদাভাবে চালু হলে জানানো হবে।</p>
