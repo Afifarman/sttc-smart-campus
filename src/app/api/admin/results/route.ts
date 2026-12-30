@@ -83,7 +83,7 @@ export async function POST(request:NextRequest){
     const existingStudents=await sql`SELECT registration_number,full_name FROM public.result_students WHERE upper(registration_number) IN (${sql.join(regs.map(v=>sql`${v}`),sql`, `)})`;
     const existingResults=await sql`SELECT s.registration_number,r.exam_name,r.exam_year FROM public.results r JOIN public.result_students s ON s.id=r.student_id WHERE upper(s.registration_number) IN (${sql.join(regs.map(v=>sql`${v}`),sql`, `)})`;
     const certificateNumbers=[...new Set(rows.map(r=>r.certificateNumber).filter((v):v is string=>Boolean(v)))];
-    const existingCertificates=certificateNumbers.length?await sql`SELECT certificate_number FROM public.results WHERE lower(certificate_number) IN (${sql.join(certificateNumbers.map(v=>sql`${v.toLowerCase()}`),sql`, `)})`):[];
+    const existingCertificates=certificateNumbers.length?await sql`SELECT certificate_number FROM public.results WHERE lower(certificate_number) IN (${sql.join(certificateNumbers.map(v=>sql`${v.toLowerCase()}`),sql`, `)})`:[];
     const certificateSet=new Set(existingCertificates.map(r=>String(r.certificate_number).toLowerCase()));
     const names=new Map(existingStudents.map(r=>[String(r.registration_number).toUpperCase(),String(r.full_name).toLowerCase()]));
     const keys=new Set(existingResults.map(r=>[String(r.registration_number).toUpperCase(),String(r.exam_name).toLowerCase(),Number(r.exam_year)].join("|")));
