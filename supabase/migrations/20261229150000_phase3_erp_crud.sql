@@ -109,7 +109,7 @@ language sql
 stable
 security definer
 set search_path = pg_catalog, public
-as $
+as $$
   select exists (
     select 1 from public.erp_user_roles ur
     join public.erp_role_permissions rp on rp.role_key = ur.role_key
