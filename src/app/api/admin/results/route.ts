@@ -32,7 +32,7 @@ async function parseFile(file:File){
  if(!file.size||file.size>MAX_BYTES)throw new Error("ফাইল খালি অথবা ৫ MB সীমার বেশি।");
  const bytes=Buffer.from(await file.arrayBuffer());
  const book=new ExcelJS.Workbook();
- if(ext==="xlsx")await book.xlsx.load(bytes); else await book.csv.read(Readable.from([bytes]));
+ if(ext==="xlsx")await book.xlsx.load(bytes as unknown as Buffer); else await book.csv.read(Readable.from([bytes]));
  const sheet=book.worksheets[0];
  if(!sheet||sheet.rowCount<2)throw new Error("ফাইলে header এবং অন্তত একটি ফলাফলের row থাকতে হবে।");
  if(sheet.rowCount>MAX_ROWS+1)throw new Error("ফাইলে ৫,০০০টির বেশি row আছে।");
@@ -80,10 +80,12 @@ export async function POST(request:NextRequest){
    const rows=validateImportRows(await parseFile(file));
    const regs=[...new Set(rows.map(r=>r.registrationNumber).filter(Boolean))];
    if(regs.length){
-    const existingStudents=await sql`SELECT registration_number,full_name FROM public.result_students WHERE upper(registration_number) IN (${sql.join(regs.map(v=>sql`${v}`),sql`, `)})`;
-    const existingResults=await sql`SELECT s.registration_number,r.exam_name,r.exam_year FROM public.results r JOIN public.result_students s ON s.id=r.student_id WHERE upper(s.registration_number) IN (${sql.join(regs.map(v=>sql`${v}`),sql`, `)})`;
+    const registrationJson=JSON.stringify(regs);
+    const existingStudents=await sql`SELECT registration_number,full_name FROM public.result_students WHERE upper(registration_number) = ANY(ARRAY(SELECT jsonb_array_elements_text(${registrationJson}::jsonb)))`;
+    const existingResults=await sql`SELECT s.registration_number,r.exam_name,r.exam_year FROM public.results r JOIN public.result_students s ON s.id=r.student_id WHERE upper(s.registration_number) = ANY(ARRAY(SELECT jsonb_array_elements_text(${registrationJson}::jsonb)))`;
     const certificateNumbers=[...new Set(rows.map(r=>r.certificateNumber).filter((v):v is string=>Boolean(v)))];
-    const existingCertificates=certificateNumbers.length?await sql`SELECT certificate_number FROM public.results WHERE lower(certificate_number) IN (${sql.join(certificateNumbers.map(v=>sql`${v.toLowerCase()}`),sql`, `)})`:[];
+    const certificateJson=JSON.stringify(certificateNumbers.map(v=>v.toLowerCase()));
+    const existingCertificates=certificateNumbers.length?await sql`SELECT certificate_number FROM public.results WHERE lower(certificate_number) = ANY(ARRAY(SELECT jsonb_array_elements_text(${certificateJson}::jsonb)))`:[];
     const certificateSet=new Set(existingCertificates.map(r=>String(r.certificate_number).toLowerCase()));
     const names=new Map(existingStudents.map(r=>[String(r.registration_number).toUpperCase(),String(r.full_name).toLowerCase()]));
     const keys=new Set(existingResults.map(r=>[String(r.registration_number).toUpperCase(),String(r.exam_name).toLowerCase(),Number(r.exam_year)].join("|")));
