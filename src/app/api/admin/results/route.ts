@@ -32,7 +32,7 @@ async function parseFile(file:File){
  if(!file.size||file.size>MAX_BYTES)throw new Error("ফাইল খালি অথবা ৫ MB সীমার বেশি।");
  const bytes=Buffer.from(await file.arrayBuffer());
  const book=new ExcelJS.Workbook();
- if(ext==="xlsx")await book.xlsx.load(bytes as unknown as Buffer); else await book.csv.read(Readable.from([bytes]));
+ if(ext==="xlsx")await book.xlsx.load(bytes as unknown as Parameters<typeof book.xlsx.load>[0]); else await book.csv.read(Readable.from([bytes]));
  const sheet=book.worksheets[0];
  if(!sheet||sheet.rowCount<2)throw new Error("ফাইলে header এবং অন্তত একটি ফলাফলের row থাকতে হবে।");
  if(sheet.rowCount>MAX_ROWS+1)throw new Error("ফাইলে ৫,০০০টির বেশি row আছে।");
