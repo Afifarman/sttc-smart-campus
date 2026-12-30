@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 export type PublicNotice = {
@@ -30,7 +31,7 @@ export default function NoticeBoard({ notices, setupMessage }: { notices: Public
           <p>ভর্তি, ক্লাস, মূল্যায়ন ও প্রতিষ্ঠানের অনুমোদিত বিজ্ঞপ্তি এক জায়গায় দেখুন।</p>
           <div className="notice-hero-meta">
             <span>{notices.length}টি প্রকাশিত নোটিশ</span>
-            <a href="/">হোম</a><span aria-hidden="true">/</span><span>নোটিশ</span>
+            <Link href="/">হোম</Link><span aria-hidden="true">/</span><span>নোটিশ</span>
           </div>
         </div>
       </header>
@@ -87,7 +88,7 @@ export default function NoticeBoard({ notices, setupMessage }: { notices: Public
           <a href="/contact">যোগাযোগ করুন ↗</a>
         </div>
       </section>
-      <footer className="notice-footer"><div className="notice-container"><a href="/">STTC Smart Campus</a><span>Success Technical Training Center · Rangpur, Bangladesh</span></div></footer>
+      <footer className="notice-footer"><div className="notice-container"><Link href="/">STTC Smart Campus</Link><span>Success Technical Training Center · Rangpur, Bangladesh</span></div></footer>
     </main>
   );
 }
