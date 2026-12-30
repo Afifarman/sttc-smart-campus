@@ -29,9 +29,9 @@ function database() {
 export async function GET(request: NextRequest) {
   const auth = await requireAdmin();
   if (!auth.ok) return json({ success: false, message: auth.message }, auth.status);
-  const sql = database();
   const batchId = request.nextUrl.searchParams.get("batchId");
   try {
+    const sql = database();
     if (batchId) {
       if (!/^[0-9a-f-]{36}$/i.test(batchId)) return json({ success: false, message: "সঠিক Batch ID দিন।" }, 422);
       const [batches, rows] = await Promise.all([
@@ -51,8 +51,8 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const auth = await requireAdmin();
   if (!auth.ok) return json({ success: false, message: auth.message }, auth.status);
-  const sql = database();
   try {
+    const sql = database();
     if (request.headers.get("content-type")?.includes("multipart/form-data")) {
       const form = await request.formData();
       const file = form.get("file");
