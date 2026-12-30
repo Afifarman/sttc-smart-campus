@@ -71,7 +71,7 @@ export function validateImportRows(inputRows: Array<Record<string, unknown>>): I
 
     const hasDuplicateKey = Boolean(registrationNumber && examName && Number.isInteger(examYear));
     const key = [registrationNumber, examName.toLowerCase(), examYear].join("|");
-    if (hasDuplicateKey && seen.has(key)) validationErrors.push("একই ফাইলে এই শিক্ষার্থী ও পরীক্ষার duplicate row আছে。");
+    if (hasDuplicateKey && seen.has(key)) validationErrors.push("একই ফাইলে এই শিক্ষার্থী ও পরীক্ষার duplicate row আছে।");
     if (hasDuplicateKey) seen.add(key);
 
     if (registrationNumber && fullName) {
