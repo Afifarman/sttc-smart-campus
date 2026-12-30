@@ -7,6 +7,7 @@ import { ImportFileError, parseResultsImportFile } from "@/lib/results/file-pars
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const MAX_BYTES = 4 * 1024 * 1024;
+const MAX_ROWS = 5000;
 const ADMIN_ROLES = ["super_admin", "institute_admin"];
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store, max-age=0" } });
 
