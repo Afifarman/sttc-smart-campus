@@ -3,17 +3,13 @@
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
 
-const TRAINEE_ID_PATTERN = /^STTC-[0-9]{4}-[0-9]{4}$/;
-
-function studentAuthEmail(traineeId: string) {
-  return `${traineeId.toLowerCase()}@students.sttc.invalid`;
-}
+const EMAIL_PATTERN = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
 
 export async function signInStudent(formData: FormData) {
-  const traineeId = String(formData.get("traineeId") ?? "").trim().toUpperCase();
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
 
-  if (!TRAINEE_ID_PATTERN.test(traineeId) || password.length < 8 || password.length > 128) {
+  if (!EMAIL_PATTERN.test(email) || email.length > 254 || password.length < 8 || password.length > 128) {
     redirect("/student/login?error=invalid");
   }
 
@@ -24,19 +20,13 @@ export async function signInStudent(formData: FormData) {
     redirect("/student/login?error=unavailable");
   }
 
-  const { error } = await supabase.auth.signInWithPassword({
-    email: studentAuthEmail(traineeId),
-    password
-  });
-
-  if (error) {
-    redirect("/student/login?error=invalid");
-  }
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) redirect("/student/login?error=invalid");
 
   const { data: { user } } = await supabase.auth.getUser();
-  const linkedTraineeId = String(user?.app_metadata?.trainee_id ?? "").trim().toUpperCase();
+  const linkedEmail = String(user?.email ?? "").trim().toLowerCase();
 
-  if (!user || linkedTraineeId !== traineeId) {
+  if (!user || linkedEmail !== email) {
     await supabase.auth.signOut();
     redirect("/student/login?error=invalid");
   }
