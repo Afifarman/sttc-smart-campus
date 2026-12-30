@@ -4,10 +4,25 @@ import { isAdmissionHoneypotFilled, parseAdmissionPayload } from "@/lib/admissio
 
 export const runtime = "nodejs";
 
+const MAX_ADMISSION_BODY_BYTES = 16 * 1024;
+
 export async function POST(request: Request) {
+  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+    return Response.json({ ok: false, error: "আবেদন JSON ফরম্যাটে পাঠান।" }, { status: 415 });
+  }
+
+  const declaredLength = Number(request.headers.get("content-length") ?? 0);
+  if (declaredLength > MAX_ADMISSION_BODY_BYTES) {
+    return Response.json({ ok: false, error: "আবেদনের তথ্যের আকার বেশি।" }, { status: 413 });
+  }
+
   let body: unknown;
   try {
-    body = await request.json();
+    const rawBody = await request.text();
+    if (Buffer.byteLength(rawBody, "utf8") > MAX_ADMISSION_BODY_BYTES) {
+      return Response.json({ ok: false, error: "আবেদনের তথ্যের আকার বেশি।" }, { status: 413 });
+    }
+    body = JSON.parse(rawBody);
   } catch {
     return Response.json({ ok: false, error: "সঠিক JSON আবেদন পাঠান।" }, { status: 400 });
   }
@@ -33,27 +48,33 @@ export async function POST(request: Request) {
   }
 
   const applicationCode = "STTC-" + new Date().getFullYear() + "-" + randomUUID().slice(0, 8).toUpperCase();
-  const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-    auth: { persistSession: false, autoRefreshToken: false }
-  });
 
-  const { error: insertError } = await supabase.from("admission_applications").insert({
-    application_code: applicationCode,
-    full_name: application.fullName,
-    phone: application.phone,
-    email: application.email,
-    course_name: application.courseName,
-    preferred_batch: application.preferredBatch,
-    education_level: application.educationLevel,
-    consent: true
-  });
+  try {
+    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
 
-  if (insertError) {
-    if (insertError.code === "23505") {
-      return Response.json({ ok: false, error: "এই মোবাইল নম্বর থেকে আজ এই কোর্সে আবেদন জমা হয়েছে।" }, { status: 409 });
+    const { error: insertError } = await supabase.from("admission_applications").insert({
+      application_code: applicationCode,
+      full_name: application.fullName,
+      phone: application.phone,
+      email: application.email,
+      course_name: application.courseName,
+      preferred_batch: application.preferredBatch,
+      education_level: application.educationLevel,
+      consent: true
+    });
+
+    if (insertError) {
+      if (insertError.code === "23505") {
+        return Response.json({ ok: false, error: "এই মোবাইল নম্বর থেকে আজ এই কোর্সে আবেদন জমা হয়েছে।" }, { status: 409 });
+      }
+      console.error("[admission] application insert failed", insertError.code ?? "unknown");
+      return Response.json({ ok: false, error: "আবেদন সংরক্ষণ করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।" }, { status: 503 });
     }
-    console.error("[admission] application insert failed", insertError.code ?? "unknown");
-    return Response.json({ ok: false, error: "আবেদন সংরক্ষণ করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।" }, { status: 503 });
+  } catch {
+    console.error("[admission] database request failed");
+    return Response.json({ ok: false, error: "ভর্তি সার্ভারে সাময়িক সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।" }, { status: 503 });
   }
 
   let automationStatus: "sent" | "not_configured" | "failed" = "not_configured";
