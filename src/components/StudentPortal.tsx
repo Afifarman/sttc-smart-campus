@@ -32,7 +32,6 @@ function QrMock() {
 }
 
 export default function StudentPortal({ mode, loginError }: { mode: PortalMode; loginError?: string }) {
-  const [notice, setNotice] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   if (mode === "login") return <main className="sp-login-page"><div className="sp-login-top"><Brand/><Link href="/">মূল ওয়েবসাইটে ফিরুন ↗</Link></div><div className="sp-login-wrap"><section className="sp-login-art"><div className="sp-orbit sp-orbit-one"/><div className="sp-orbit sp-orbit-two"/><div className="sp-login-art-content"><span className="sp-kicker">LEARN · PRACTICE · SUCCEED</span><h1>আপনার শেখার<br/>যাত্রা, এক জায়গায়।</h1><p>STTC Smart Campus Student Portal-এ শিক্ষার্থী সেবা, প্রশিক্ষণ তথ্য ও একাডেমিক আপডেট একসাথে।</p><div className="sp-art-stats"><span><b>01</b> Student Profile</span><span><b>02</b> Training Progress</span><span><b>03</b> Digital Admit Card</span></div></div><div className="sp-art-footer">SUCCESS TECHNICAL TRAINING CENTER · RANGPUR</div></section><section className="sp-login-panel"><div className="sp-login-heading"><span className="sp-login-icon">↗</span><span className="sp-kicker">STUDENT ACCESS</span><h2>শিক্ষার্থী লগইন</h2><p>আপনার Trainee ID ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p></div><form className="sp-form" action={signInStudent}>
 <label htmlFor="trainee">Trainee ID</label>
