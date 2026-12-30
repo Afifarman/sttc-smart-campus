@@ -85,8 +85,6 @@ export async function POST(request: NextRequest) {
 
       const valid = rows.filter(row => row.status === "pending_review").length;
       const invalid = rows.length - valid;
-      const [batch] = await sql`INSERT INTO public.result_import_batches(source_filename,uploaded_by,uploaded_by_email,status,total_rows,valid_rows,invalid_rows) VALUES(${file.name.slice(0, 255)},${auth.user.id},${auth.user.email ?? null},'review_required',${rows.length},${valid},${invalid}) RETURNING id`;
-      const id = String(batch.id);
       const data = rows.map(row => ({
         row_number: row.rowNumber,
         registration_number: row.registrationNumber,
@@ -102,8 +100,28 @@ export async function POST(request: NextRequest) {
         validation_errors: JSON.stringify(row.validationErrors),
         status: row.status,
       }));
-      await sql`INSERT INTO public.result_import_rows(batch_id,row_number,registration_number,full_name,exam_name,exam_year,course_name,batch_name,grade,gpa,outcome,certificate_number,validation_errors,status) SELECT ${id}::uuid,x.row_number,x.registration_number,x.full_name,x.exam_name,x.exam_year,x.course_name,x.batch_name,x.grade,x.gpa,x.outcome,x.certificate_number,x.validation_errors::jsonb,x.status FROM jsonb_to_recordset(${JSON.stringify(data)}::jsonb) AS x(row_number integer,registration_number text,full_name text,exam_name text,exam_year integer,course_name text,batch_name text,grade text,gpa numeric,outcome text,certificate_number text,validation_errors text,status text)`;
-      await sql`INSERT INTO public.result_audit_log(batch_id,actor_id,actor_email,action,details) VALUES(${id}::uuid,${auth.user.id},${auth.user.email ?? null},'IMPORT',${JSON.stringify({ filename: file.name, totalRows: rows.length, validRows: valid, invalidRows: invalid })}::jsonb)`;
+      const [batch] = await sql`
+        WITH new_batch AS (
+          INSERT INTO public.result_import_batches(source_filename,uploaded_by,uploaded_by_email,status,total_rows,valid_rows,invalid_rows)
+          VALUES(${file.name.slice(0, 255)},${auth.user.id},${auth.user.email ?? null},'review_required',${rows.length},${valid},${invalid})
+          RETURNING id
+        ),
+        inserted_rows AS (
+          INSERT INTO public.result_import_rows(batch_id,row_number,registration_number,full_name,exam_name,exam_year,course_name,batch_name,grade,gpa,outcome,certificate_number,validation_errors,status)
+          SELECT b.id,x.row_number,x.registration_number,x.full_name,x.exam_name,x.exam_year,x.course_name,x.batch_name,x.grade,x.gpa,x.outcome,x.certificate_number,x.validation_errors::jsonb,x.status
+          FROM new_batch b
+          CROSS JOIN jsonb_to_recordset(${JSON.stringify(data)}::jsonb) AS x(row_number integer,registration_number text,full_name text,exam_name text,exam_year integer,course_name text,batch_name text,grade text,gpa numeric,outcome text,certificate_number text,validation_errors text,status text)
+          RETURNING batch_id
+        ),
+        audit_entry AS (
+          INSERT INTO public.result_audit_log(batch_id,actor_id,actor_email,action,details)
+          SELECT b.id,${auth.user.id},${auth.user.email ?? null},'IMPORT',${JSON.stringify({ filename: file.name, totalRows: rows.length, validRows: valid, invalidRows: invalid })}::jsonb
+          FROM new_batch b
+          RETURNING batch_id
+        )
+        SELECT id FROM new_batch
+      `;
+      const id = String(batch.id);
       return json({ success: true, data: { batchId: id, totalRows: rows.length, validRows: valid, invalidRows: invalid } }, 201);
     }
 
