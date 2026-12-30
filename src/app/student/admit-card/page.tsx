@@ -16,6 +16,7 @@ export default async function StudentAdmitCardPage() {
     .order("created_at", { ascending: false })
     .limit(1);
   const assessment = assessments?.[0];
+  const studentData = (profile?.payload ?? {}) as Record<string, unknown>;
   const details = (assessment?.payload ?? {}) as Record<string, unknown>;
   const value = (key: string, fallback: string) => {
     const item = details[key];
@@ -39,9 +40,9 @@ export default async function StudentAdmitCardPage() {
           <div className="sp-admit-head"><div className="sp-admit-seal">S</div><div><b>SUCCESS TECHNICAL TRAINING CENTER</b><span>সাকসেস টেকনিক্যাল ট্রেনিং সেন্টার · রংপুর</span><small>STUDENT ASSESSMENT / ADMIT CARD</small></div><span className="sp-preview-stamp">APPROVED</span></div>
           <div className="sp-admit-title">পরীক্ষার প্রবেশপত্র <small>ADMIT CARD</small></div>
           <div className="sp-admit-body"><div className="sp-admit-details">
-            <div><small>TRAINEE NAME</small><b>{String(profile.payload?.full_name ?? profile.title)}</b></div>
+            <div><small>TRAINEE NAME</small><b>{String(studentData.full_name ?? profile.title)}</b></div>
             <div><small>TRAINEE ID</small><b>{traineeId}</b></div>
-            <div><small>TRADE / COURSE</small><b>{String(profile.payload?.course ?? "তথ্য অপেক্ষমাণ")}</b></div>
+            <div><small>TRADE / COURSE</small><b>{String(studentData.course ?? "তথ্য অপেক্ষমাণ")}</b></div>
             <div><small>ASSESSMENT</small><b>{value("assessment_name", assessment.title)}</b></div>
             <div><small>ASSESSMENT DATE</small><b>{value("assessment_date", "প্রকাশিত হয়নি")}</b></div>
             <div><small>VENUE</small><b>{value("venue", "STTC, Rangpur")}</b></div>
