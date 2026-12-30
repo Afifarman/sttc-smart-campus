@@ -5,9 +5,10 @@ import { readFileSync } from "node:fs";
 const sql = readFileSync(new URL("../supabase/migrations/20261229150000_phase3_erp_crud.sql", import.meta.url), "utf8");
 
 test("all SQL function bodies use paired dollar delimiters", () => {
+  assert.doesNotMatch(sql, /\bas \$(?!\$)/i, "function bodies must open with a paired $$ delimiter");
   assert.doesNotMatch(sql, /\n\$;\n/);
   const functions = [...sql.matchAll(/create or replace function ([\s\S]*?)\n\$\$;/gi)];
-  assert.ok(functions.length >= 4, "expected the permission helper and three trigger functions");
+  assert.equal(functions.length, 4, "expected the permission helper and three trigger functions");
   assert.match(sql, /erp_has_record_permission\([\s\S]*?as \$\$[\s\S]*?\$\$;/i);
   assert.match(sql, /erp_guard_record_mutation\(\)[\s\S]*?as \$\$[\s\S]*?\$\$;/i);
   assert.match(sql, /erp_audit_record\(\)[\s\S]*?as \$\$[\s\S]*?\$\$;/i);
