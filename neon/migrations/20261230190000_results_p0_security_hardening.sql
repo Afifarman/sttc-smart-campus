@@ -130,6 +130,7 @@ BEGIN
        OR coalesce(length(btrim(x.course_name)), 0) NOT BETWEEN 1 AND 160
        OR x.outcome NOT IN ('PASS', 'FAIL')
        OR (x.gpa IS NOT NULL AND x.gpa NOT BETWEEN 0 AND 5)
+  ) THEN
     RAISE EXCEPTION 'Import rows contain invalid or privileged states';
   END IF;
 
