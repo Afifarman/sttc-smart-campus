@@ -6,7 +6,7 @@ export async function getStudentPortalData() {
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) redirect("/student/login");
 
-  const traineeId = String(user.user_metadata?.trainee_id ?? "").trim().toUpperCase();
+  const traineeId = String(user.app_metadata?.trainee_id ?? "").trim().toUpperCase();
   if (!/^STTC-[0-9]{4}-[0-9]{4}$/.test(traineeId)) {
     await supabase.auth.signOut();
     redirect("/student/login?error=invalid");
