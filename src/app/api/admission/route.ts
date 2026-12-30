@@ -47,7 +47,9 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "ভর্তি সেবা সাময়িকভাবে প্রস্তুত নয়। পরে আবার চেষ্টা করুন।" }, { status: 503 });
   }
 
-  const applicationCode = "STTC-" + new Date().getFullYear() + "-" + randomUUID().slice(0, 8).toUpperCase();
+  // Keep the application-code year aligned with the database submission_day (Asia/Dhaka), including year-boundary submissions.
+  const dhakaYear = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka", year: "numeric" }).format(new Date());
+  const applicationCode = "STTC-" + dhakaYear + "-" + randomUUID().slice(0, 8).toUpperCase();
 
   try {
     const supabase = createClient(supabaseUrl, supabaseAnonKey, {
