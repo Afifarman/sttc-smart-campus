@@ -35,6 +35,7 @@ async function parseFile(file:File){
  if(ext==="xlsx")await book.xlsx.load(bytes); else await book.csv.read(Readable.from([bytes]));
  const sheet=book.worksheets[0];
  if(!sheet||sheet.rowCount<2)throw new Error("ফাইলে header এবং অন্তত একটি ফলাফলের row থাকতে হবে।");
+ if(sheet.rowCount>MAX_ROWS+1)throw new Error("ফাইলে ৫,০০০টির বেশি row আছে।");
  const positions=new Map<string,number>();
  (sheet.getRow(1).values as unknown[]).forEach((v,i)=>{if(i>0&&v!=null)positions.set(String(v).toLowerCase().replace(/[^a-z0-9]/g,""),i);});
  const required=[["registrationnumber","registrationno","registration","regno","regnumber"],["fullname","studentname","traineename","name"],["examname","examination","assessmentname"],["examyear","year","examinationyear"],["coursename","course","trade"],["outcome","passfail","result","status"]];
@@ -80,10 +81,13 @@ export async function POST(request:NextRequest){
    const regs=[...new Set(rows.map(r=>r.registrationNumber).filter(Boolean))];
    if(regs.length){
     const existingStudents=await sql`SELECT registration_number,full_name FROM public.result_students WHERE upper(registration_number) IN (${sql.join(regs.map(v=>sql`${v}`),sql`, `)})`;
-    const existingResults=await sql`SELECT s.registration_number,r.exam_name,r.exam_year,r.certificate_number FROM public.results r JOIN public.result_students s ON s.id=r.student_id WHERE upper(s.registration_number) IN (${sql.join(regs.map(v=>sql`${v}`),sql`, `)})`; const existingCertificates=new Set(existingResults.map(r=>String(r.certificate_number??'').toLowerCase()).filter(Boolean));
+    const existingResults=await sql`SELECT s.registration_number,r.exam_name,r.exam_year FROM public.results r JOIN public.result_students s ON s.id=r.student_id WHERE upper(s.registration_number) IN (${sql.join(regs.map(v=>sql`${v}`),sql`, `)})`;
+    const certificateNumbers=[...new Set(rows.map(r=>r.certificateNumber).filter((v):v is string=>Boolean(v)))];
+    const existingCertificates=certificateNumbers.length?await sql`SELECT certificate_number FROM public.results WHERE lower(certificate_number) IN (${sql.join(certificateNumbers.map(v=>sql`${v.toLowerCase()}`),sql`, `)})`):[];
+    const certificateSet=new Set(existingCertificates.map(r=>String(r.certificate_number).toLowerCase()));
     const names=new Map(existingStudents.map(r=>[String(r.registration_number).toUpperCase(),String(r.full_name).toLowerCase()]));
     const keys=new Set(existingResults.map(r=>[String(r.registration_number).toUpperCase(),String(r.exam_name).toLowerCase(),Number(r.exam_year)].join("|")));
-    for(const row of rows){if(row.validationErrors.length)continue;const oldName=names.get(row.registrationNumber);if(oldName&&oldName!==row.fullName.toLowerCase())row.validationErrors.push("এই Registration Number-এর বিদ্যমান Student Name-এর সঙ্গে মিল নেই।");if(keys.has([row.registrationNumber,row.examName.toLowerCase(),row.examYear].join("|")))row.validationErrors.push("এই শিক্ষার্থী ও পরীক্ষার ফলাফল Database-এ আগে থেকেই আছে।");if(row.validationErrors.length)row.status="invalid";}
+    for(const row of rows){if(row.validationErrors.length)continue;const oldName=names.get(row.registrationNumber);if(oldName&&oldName!==row.fullName.toLowerCase())row.validationErrors.push("এই Registration Number-এর বিদ্যমান Student Name-এর সঙ্গে মিল নেই।");if(keys.has([row.registrationNumber,row.examName.toLowerCase(),row.examYear].join("|")))row.validationErrors.push("এই শিক্ষার্থী ও পরীক্ষার ফলাফল Database-এ আগে থেকেই আছে।");if(row.certificateNumber&&certificateSet.has(row.certificateNumber.toLowerCase()))row.validationErrors.push("এই Certificate Number Database-এ আগে থেকেই আছে।");if(row.validationErrors.length)row.status="invalid";}
    }
    const valid=rows.filter(r=>r.status==="pending_review").length, invalid=rows.length-valid;
    const [batch]=await sql`INSERT INTO public.result_import_batches(source_filename,uploaded_by,uploaded_by_email,status,total_rows,valid_rows,invalid_rows) VALUES(${file.name.slice(0,255)},${auth.user.id},${auth.user.email??null},'review_required',${rows.length},${valid},${invalid}) RETURNING id`;
