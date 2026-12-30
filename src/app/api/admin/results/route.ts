@@ -7,7 +7,7 @@ import { validateImportRows } from "@/lib/results/import-validation";
 
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
-const MAX_BYTES=5*1024*1024;
+const MAX_BYTES=4*1024*1024;
 const MAX_ROWS=5000;
 const ADMIN_ROLES=["super_admin","institute_admin"];
 const json=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:{"Cache-Control":"no-store, max-age=0"}});
@@ -59,7 +59,7 @@ export async function GET(request:NextRequest){
   if(batchId){
    if(!/^[0-9a-f-]{36}$/i.test(batchId))return json({success:false,message:"সঠিক Batch ID দিন।"},422);
    const [batches,rows]=await Promise.all([
-    sql`SELECT * FROM public.result_import_batches WHERE id=${batchId} LIMIT 1`,
+    sql`SELECT b.*,(SELECT count(*)::int FROM public.result_import_rows r WHERE r.batch_id=b.id AND r.status='approved') AS approved_rows,(SELECT count(*)::int FROM public.result_import_rows r WHERE r.batch_id=b.id AND r.status='published') AS published_rows FROM public.result_import_batches b WHERE b.id=${batchId} LIMIT 1`,
     sql`SELECT row_number,registration_number,full_name,exam_name,exam_year,course_name,batch_name,grade,gpa,outcome,certificate_number,validation_errors,status FROM public.result_import_rows WHERE batch_id=${batchId} ORDER BY row_number LIMIT ${MAX_ROWS}`
    ]);
    if(!batches.length)return json({success:false,message:"Import Batch পাওয়া যায়নি।"},404);
