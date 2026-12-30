@@ -1,5 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
+import { getPublicResultsDatabaseConfig } from "@/lib/results/public-database";
 import { validateResultSearchInput } from "@/lib/results/validation";
 
 export const runtime = "nodejs";
@@ -59,16 +60,20 @@ export async function POST(request: NextRequest) {
     return json({ success: false, code: validation.code, message: validation.message }, 422);
   }
 
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) {
+  const databaseConfig = getPublicResultsDatabaseConfig();
+  if (databaseConfig.status !== "ready") {
     return json(
-      { success: false, code: "RESULT_SEARCH_UNAVAILABLE", message: "অনলাইন ফলাফল অনুসন্ধান এখনো সংযুক্ত হয়নি।" },
+      {
+        success: false,
+        code: databaseConfig.status === "missing" ? "RESULT_SEARCH_UNAVAILABLE" : "RESULT_DATABASE_MISCONFIGURED",
+        message: "অনলাইন ফলাফল অনুসন্ধান সাময়িকভাবে উপলভ্য নয়। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
+      },
       503
     );
   }
 
   try {
-    const sql = neon(connectionString);
+    const sql = neon(databaseConfig.connectionString);
     const rows = await sql`
       SELECT
         s.full_name AS student_name,
@@ -93,7 +98,7 @@ export async function POST(request: NextRequest) {
     `;
 
     if (rows.length === 0) {
-      // Deliberately do not reveal whether an unpublished/private record exists.
+      // Do not reveal whether a draft or private record exists.
       return json({
         success: false,
         code: "RESULT_NOT_FOUND",
@@ -119,7 +124,7 @@ export async function POST(request: NextRequest) {
 
     return json({ success: true, data: { results } });
   } catch {
-    // Do not return SQL errors, connection details, or database metadata to public clients.
+    // Never return SQL errors, connection strings, or database metadata publicly.
     return json(
       { success: false, code: "RESULT_SEARCH_ERROR", message: "ফলাফল অনুসন্ধানে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।" },
       500
