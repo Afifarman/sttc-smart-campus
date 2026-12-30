@@ -10,7 +10,7 @@ export type PublicNotice = {
   issue_date: string | null;
 };
 
-export default function NoticeBoard({ notices }: { notices: PublicNotice[] }) {
+export default function NoticeBoard({ notices, setupMessage }: { notices: PublicNotice[]; setupMessage?: string }) {
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase();
@@ -36,6 +36,7 @@ export default function NoticeBoard({ notices }: { notices: PublicNotice[] }) {
       </header>
 
       <section className="notice-container notice-content" aria-labelledby="notice-list-title">
+        {setupMessage && <div className="notice-warning" role="alert">{setupMessage}</div>}
         <div className="notice-toolbar">
           <div>
             <p className="notice-eyebrow">NOTICE ARCHIVE</p>
