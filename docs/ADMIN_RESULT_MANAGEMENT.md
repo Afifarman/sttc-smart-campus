@@ -3,7 +3,7 @@
 ## Preview only
 - Git branch: feat/admin-result-management
 - UI: /erp/results; API: /api/admin/results
-- Import: .xlsx and .csv, maximum 5 MB / 5,000 rows
+- Import: .xlsx and .csv, maximum 4 MB / 5,000 rows
 - Neon branch: results-portal-preview
 - Admin DB URL: RESULTS_ADMIN_DATABASE_URL, encrypted Vercel Preview env scoped only to feat/admin-result-management
 - Public lookup continues to use the read-only DATABASE_URL
