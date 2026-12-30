@@ -123,7 +123,13 @@ BEGIN
        OR (x.status = 'invalid' AND jsonb_array_length(x.validation_errors) = 0)
        OR x.row_number IS NULL
        OR x.row_number < 2
-       OR x.registration_number !~ '^[A-Z0-9][A-Z0-9-]{3,63}
+       OR x.registration_number !~ '^[A-Z0-9][A-Z0-9-]{3,63}$'
+       OR coalesce(length(btrim(x.full_name)), 0) NOT BETWEEN 1 AND 160
+       OR coalesce(length(btrim(x.exam_name)), 0) NOT BETWEEN 1 AND 160
+       OR x.exam_year NOT BETWEEN 2000 AND 2100
+       OR coalesce(length(btrim(x.course_name)), 0) NOT BETWEEN 1 AND 160
+       OR x.outcome NOT IN ('PASS', 'FAIL')
+       OR (x.gpa IS NOT NULL AND x.gpa NOT BETWEEN 0 AND 5)
     RAISE EXCEPTION 'Import rows contain invalid or privileged states';
   END IF;
 
