@@ -27,9 +27,9 @@ The schema currently provides a generic ERP record foundation and public admissi
 
 ### Critical — Existing RLS policy predicates need correction
 1. Policy `erp institute member read` compares `ur.institute_id = ur.id`. This compares a membership's institute foreign key to the membership row's own primary key, rather than correlating the membership to the outer `erp_institutes.id`. This prevents correct institute membership visibility.
-2. Policy `erp records scoped create` contains `ur.institute_id = ur.institute_id`, a tautology. It does not correlate the role row to the record's `institute_id`. The intended institute boundary is therefore not enforced by this clause.
+2. Policy `erp records scoped create` contains `ur.institute_id = ur.institute_id` in the optional cross-user assignment check. This is a tautology, so that check does not verify that the admin role belongs to the same institute as the record. The main `private.erp_has_record_permission(...)` predicate separately checks the target institute and module permission, but the assignment override still needs to be narrowed to the target institute.
 
-These policies should be replaced only in an isolated Supabase Preview branch after validating the helper function and intended role model. Do not patch the live project as part of this work.
+The helper `private.erp_has_record_permission(...)` is `SECURITY DEFINER` and has a fixed `search_path` (`pg_catalog, public`), which is a positive control. It should still receive an execution-grant review and tests. Replace the affected policies only in an isolated Supabase Preview branch. Do not patch the live project as part of this work.
 
 ### High — ERP role provisioning is not complete
 - `erp_user_roles` currently contains zero rows.
