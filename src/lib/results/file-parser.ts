@@ -37,7 +37,10 @@ function cellText(cell: ExcelJS.Cell): string {
     if ("result" in value) return value.result == null ? "" : String(value.result);
     if ("richText" in value) return value.richText.map(part => part.text).join("");
     if ("text" in value) return String(value.text ?? "");
-    if ("hyperlink" in value) return String(value.text ?? value.hyperlink ?? "");
+    if ("hyperlink" in value) {
+      const hyperlinkValue = value as { text?: string; hyperlink?: string };
+      return String(hyperlinkValue.text ?? hyperlinkValue.hyperlink ?? "");
+    }
   }
   return cell.text || String(value);
 }
