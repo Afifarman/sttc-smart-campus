@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 type PublicResult = {
@@ -60,17 +61,17 @@ export default function ResultsPortal() {
   return (
     <main className="results-portal">
       <header className="rp-header">
-        <a className="rp-brand" href="/" aria-label="STTC Smart Campus home">
+        <Link className="rp-brand" href="/" aria-label="STTC Smart Campus home">
           <span className="rp-brand-mark" aria-hidden="true">S</span>
           <span>STTC <small>SMART CAMPUS</small></span>
-        </a>
+        </Link>
         <nav aria-label="Main navigation">
-          <a href="/">হোম</a>
-          <a href="/courses">কোর্স</a>
-          <a href="/notices">নোটিশ</a>
-          <a href="/results" aria-current="page">ফলাফল</a>
+          <Link href="/">হোম</Link>
+          <Link href="/courses">কোর্স</Link>
+          <Link href="/notices">নোটিশ</Link>
+          <Link href="/results" aria-current="page">ফলাফল</Link>
         </nav>
-        <a className="rp-header-cta" href="/admission">ভর্তি তথ্য <span aria-hidden="true">↗</span></a>
+        <Link className="rp-header-cta" href="/admission">ভর্তি তথ্য <span aria-hidden="true">↗</span></Link>
       </header>
 
       <section className="rp-hero">
@@ -180,7 +181,7 @@ export default function ResultsPortal() {
         <div className="rp-container">
           <strong>STTC Smart Campus</strong>
           <span>Success Technical Training Center · Rangpur, Bangladesh</span>
-          <a href="/contact">সহায়তা ও যোগাযোগ ↗</a>
+          <Link href="/contact">সহায়তা ও যোগাযোগ ↗</Link>
         </div>
       </footer>
     </main>
