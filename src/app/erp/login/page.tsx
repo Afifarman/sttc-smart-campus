@@ -6,7 +6,7 @@ export const metadata = { title: "ERP Staff Login" };
 
 export default async function ErpLoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const params = await searchParams;
-  const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY));
   return <main className="erp-auth-shell">
     <form action={signInErp} className="erp-auth-card">
       <Link href="/erp" className="erp-auth-back">← STTC ERP</Link>
