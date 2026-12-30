@@ -12,8 +12,32 @@ export const erpModules: Record<ErpModuleKey, { title: string; english: string; 
   courses: { title: "কোর্স, ব্যাচ ও প্রশিক্ষক", english: "Course, Batch & Trainer", description: "কোর্স, ট্রেড, ব্যাচ, সময়সূচি ও প্রশিক্ষক-সংক্রান্ত রেকর্ড।", fields: [
     { key: "course_code", label: "কোর্স কোড", required: true }, { key: "course_name", label: "কোর্সের নাম", required: true }, { key: "trade", label: "ট্রেড" }, { key: "duration_hours", label: "মোট ঘণ্টা", type: "number" }, { key: "trainer", label: "প্রশিক্ষক" }, { key: "status", label: "অবস্থা", options: ["Planned", "Enrolling", "Running", "Completed", "Archived"] }
   ] },
-  nsda: { title: "NSDA অ্যাসেসমেন্ট", english: "NSDA Assessment", description: "CBT/CBA assessment schedule, assessor, marks ও ফলাফলের রেকর্ড। এটি NSDA-তে স্বয়ংক্রিয় submission নয়।", fields: [
-    { key: "trainee_id", label: "Trainee ID", required: true }, { key: "assessment_name", label: "Assessment", required: true }, { key: "assessor", label: "Assessor" }, { key: "assessment_date", label: "তারিখ", type: "date" }, { key: "marks", label: "প্রাপ্ত নম্বর", type: "number" }, { key: "result", label: "ফলাফল", options: ["Pending", "Competent", "Not Yet Competent", "Reassessment"] }
+  nsda: { title: "NSDA Management", english: "STP Registration · Accreditation · Assessment", description: "STP registration, NSDA applications, course/assessment-centre accreditation, validity, compliance ও assessment records। এটি NSDA portal-এ স্বয়ংক্রিয় submission বা approval পরিবর্তন করে না।", fields: [
+    { key: "record_type", label: "রেকর্ডের ধরন", required: true, options: ["STP Registration", "NSDA Application", "Course Accreditation", "Assessment Center Accreditation", "Compliance", "Assessment Record"] },
+    { key: "stp_name", label: "Training Provider", required: true },
+    { key: "stp_registration_no", label: "STP Registration Number", required: true },
+    { key: "application_id", label: "Application ID" },
+    { key: "application_reference", label: "Application Reference / Portal ID" },
+    { key: "address", label: "Training Center Address", type: "textarea" },
+    { key: "registration_issued_on", label: "Registration Issued On", type: "date" },
+    { key: "registration_valid_until", label: "Registration Valid Until", type: "date" },
+    { key: "decision_date", label: "NSDA Decision Date", type: "date" },
+    { key: "course_name", label: "Approved Course / Occupation" },
+    { key: "course_level", label: "Course Level", type: "number" },
+    { key: "course_approval_status", label: "Course Accreditation Status", options: ["Pending", "Approved", "Rejected", "Suspended", "Expired"] },
+    { key: "course_valid_from", label: "Course Valid From", type: "date" },
+    { key: "course_valid_until", label: "Course Valid Until", type: "date" },
+    { key: "assessment_center_status", label: "Assessment Center Status", options: ["Pending", "Approved", "Rejected", "Suspended", "Expired", "Not applicable"] },
+    { key: "assessment_center_valid_from", label: "Assessment Center Valid From", type: "date" },
+    { key: "assessment_center_valid_until", label: "Assessment Center Valid Until", type: "date" },
+    { key: "trainee_id", label: "Trainee ID (assessment record)" },
+    { key: "assessor", label: "Assessor" },
+    { key: "assessment_date", label: "Assessment Date", type: "date" },
+    { key: "marks", label: "Marks", type: "number" },
+    { key: "result", label: "Assessment Result", options: ["Pending", "Competent", "Not Yet Competent", "Reassessment"] },
+    { key: "compliance_status", label: "Compliance Status", options: ["Not reviewed", "Compliant", "Action required", "Non-compliant"] },
+    { key: "document_reference", label: "Certificate / Document Reference" },
+    { key: "notes", label: "Notes / Conditions", type: "textarea" }
   ] },
   attendance: { title: "উপস্থিতি ও প্রশিক্ষণ ঘণ্টা", english: "Attendance & Training Hours", description: "দৈনিক trainee/trainer উপস্থিতি ও প্রশিক্ষণ ঘণ্টার রেকর্ড। সংশোধন audit trail-এ সংরক্ষিত হয়।", fields: [
     { key: "trainee_id", label: "Trainee / Trainer ID", required: true }, { key: "session_date", label: "তারিখ", type: "date", required: true }, { key: "attendance_status", label: "উপস্থিতি", options: ["Present", "Absent", "Late", "Leave"] }, { key: "hours", label: "প্রশিক্ষণ ঘণ্টা", type: "number" }, { key: "notes", label: "মন্তব্য", type: "textarea" }
