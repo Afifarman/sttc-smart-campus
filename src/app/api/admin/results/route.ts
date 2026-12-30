@@ -93,11 +93,9 @@ export async function POST(request:NextRequest){
     for(const row of rows){if(row.validationErrors.length)continue;const oldName=names.get(row.registrationNumber);if(oldName&&oldName!==row.fullName.toLowerCase())row.validationErrors.push("এই Registration Number-এর বিদ্যমান Student Name-এর সঙ্গে মিল নেই।");if(keys.has([row.registrationNumber,row.examName.toLowerCase(),row.examYear].join("|")))row.validationErrors.push("এই শিক্ষার্থী ও পরীক্ষার ফলাফল Database-এ আগে থেকেই আছে।");if(row.certificateNumber&&certificateSet.has(row.certificateNumber.toLowerCase()))row.validationErrors.push("এই Certificate Number Database-এ আগে থেকেই আছে।");if(row.validationErrors.length)row.status="invalid";}
    }
    const valid=rows.filter(r=>r.status==="pending_review").length, invalid=rows.length-valid;
-   const [batch]=await sql`INSERT INTO public.result_import_batches(source_filename,uploaded_by,uploaded_by_email,status,total_rows,valid_rows,invalid_rows) VALUES(${file.name.slice(0,255)},${auth.user.id},${auth.user.email??null},'review_required',${rows.length},${valid},${invalid}) RETURNING id`;
-   const id=String(batch.id);
-   const data=rows.map(r=>({row_number:r.rowNumber,registration_number:r.registrationNumber,full_name:r.fullName,exam_name:r.examName,exam_year:r.examYear,course_name:r.courseName,batch_name:r.batchName,grade:r.grade,gpa:r.gpa,outcome:r.outcome,certificate_number:r.certificateNumber,validation_errors:JSON.stringify(r.validationErrors),status:r.status}));
-   await sql`INSERT INTO public.result_import_rows(batch_id,row_number,registration_number,full_name,exam_name,exam_year,course_name,batch_name,grade,gpa,outcome,certificate_number,validation_errors,status) SELECT ${id}::uuid,x.row_number,x.registration_number,x.full_name,x.exam_name,x.exam_year,x.course_name,x.batch_name,x.grade,x.gpa,x.outcome,x.certificate_number,x.validation_errors::jsonb,x.status FROM jsonb_to_recordset(${JSON.stringify(data)}::jsonb) AS x(row_number integer,registration_number text,full_name text,exam_name text,exam_year integer,course_name text,batch_name text,grade text,gpa numeric,outcome text,certificate_number text,validation_errors text,status text)`;
-   await sql`INSERT INTO public.result_audit_log(batch_id,actor_id,actor_email,action,details) VALUES(${id}::uuid,${auth.user.id},${auth.user.email??null},'IMPORT',${JSON.stringify({filename:file.name,totalRows:rows.length,validRows:valid,invalidRows:invalid})}::jsonb)`;
+   const data=rows.map(r=>({row_number:r.rowNumber,registration_number:r.registrationNumber,full_name:r.fullName,exam_name:r.examName,exam_year:r.examYear,course_name:r.courseName,batch_name:r.batchName,grade:r.grade,gpa:r.gpa,outcome:r.outcome,certificate_number:r.certificateNumber,validation_errors:r.validationErrors,status:r.status}));
+   const [staged]=await sql`SELECT private.stage_result_import_batch(${file.name.slice(0,255)},${auth.user.id},${auth.user.email??null},${JSON.stringify(data)}::jsonb) AS id`;
+   const id=String(staged.id);
    return json({success:true,data:{batchId:id,totalRows:rows.length,validRows:valid,invalidRows:invalid}},201);
   }
   const body=await request.json() as {action?:string;batchId?:string;reason?:string};
@@ -113,9 +111,7 @@ export async function POST(request:NextRequest){
   if(action==="reject"){
    if(["published","rejected"].includes(String(batch.status)))return json({success:false,message:"এই Batch আর Reject করা যাবে না।"},409);
    const reason=String(body.reason??"").trim().slice(0,500);
-   await sql`UPDATE public.result_import_rows SET status='rejected' WHERE batch_id=${batchId} AND status <> 'published'`;
-   await sql`UPDATE public.result_import_batches SET status='rejected',reviewed_at=now() WHERE id=${batchId}`;
-   await sql`INSERT INTO public.result_audit_log(batch_id,actor_id,actor_email,action,details) VALUES(${batchId}::uuid,${auth.user.id},${auth.user.email??null},'REJECT',${JSON.stringify({reason})}::jsonb)`;
+   await sql`SELECT private.reject_result_import_batch(${batchId}::uuid,${auth.user.id},${auth.user.email??""},${reason})`;
    return json({success:true,message:"Import Batch Reject করা হয়েছে।"});
   }
   if(action==="publish"){
