@@ -9,7 +9,7 @@ type SubmissionResult = {
   automationStatus?: "sent" | "not_configured" | "failed";
 };
 
-export default function AdmissionForm() {
+export default function AdmissionForm({ initialCourse = "" }: { initialCourse?: string }) {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<SubmissionResult | null>(null);
 
@@ -88,7 +88,7 @@ export default function AdmissionForm() {
           </div>
           <div className="admission-field">
             <label htmlFor="admission-course">কোর্স / ট্রেড <span>*</span></label>
-            <input id="admission-course" name="courseName" required minLength={2} maxLength={120} placeholder="যে কোর্সে ভর্তি হতে চান" />
+            <input id="admission-course" name="courseName" defaultValue={initialCourse} required minLength={2} maxLength={120} placeholder="যে কোর্সে ভর্তি হতে চান" />
           </div>
           <div className="admission-field">
             <label htmlFor="admission-batch">পছন্দের ব্যাচ</label>
