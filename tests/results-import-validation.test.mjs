@@ -1,0 +1,6 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { validateImportRows } from "../src/lib/results/import-validation.ts";
+test("normalizes registration and accepts valid rows",()=>{const rows=validateImportRows([{"Registration Number":" rpl-is-bbsp-l3-001896 ","Full Name":"Example Trainee","Exam Name":"Sample Assessment","Exam Year":"2026","Course Name":"Building Construction","Outcome":"PASS","GPA":"4.50"}]);assert.equal(rows[0].registrationNumber,"RPL-IS-BBSP-L3-001896");assert.equal(rows[0].status,"pending_review");assert.deepEqual(rows[0].validationErrors,[]);});
+test("flags duplicate registration/exam/year rows",()=>{const row={registration_number:"STTC-0001",full_name:"Test Learner",exam_name:"Final",exam_year:"2026",course_name:"Electrical",outcome:"PASS"};const rows=validateImportRows([row,row]);assert.equal(rows[0].status,"pending_review");assert.equal(rows[1].status,"invalid");assert.match(rows[1].validationErrors.join(" "),/duplicate/);});
+test("rejects invalid year, GPA and outcome",()=>{const rows=validateImportRows([{registration_number:"STTC-0002",full_name:"Test Learner",exam_name:"Final",exam_year:"1890",course_name:"Electrical",gpa:"9.5",outcome:"MAYBE"}]);assert.equal(rows[0].status,"invalid");assert.equal(rows[0].validationErrors.length,3);});
