@@ -19,7 +19,8 @@
     "@supabase/supabase-js": "latest",
     "next": "latest",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "exceljs": "4.4.0"
   },
   "devDependencies": {
     "@types/node": "latest",
