@@ -4,6 +4,7 @@ import { Readable } from "node:stream";
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { validateImportRows } from "@/lib/results/import-validation";
+import { getPublicResultsDatabaseConfig } from "@/lib/results/public-database";
 
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
@@ -22,9 +23,11 @@ async function requireAdmin(){
  return {ok:true as const,user};
 }
 function database(){
- const url=process.env.RESULTS_ADMIN_DATABASE_URL;
- if(!url)throw new Error("Preview admin database connection is not configured.");
- return neon(url);
+ const config=getPublicResultsDatabaseConfig(process.env.RESULTS_ADMIN_DATABASE_URL);
+ return config.status === "ready" ? neon(config.connectionString) : null;
+}
+function databaseUnavailable(){
+ return json({success:false,code:"RESULTS_ADMIN_DATABASE_UNAVAILABLE",message:"Admin ফলাফল ব্যবস্থাপনা Preview database configuration ছাড়া চালু করা যাবে না।"},503);
 }
 async function parseFile(file:File){
  const ext=file.name.toLowerCase().split(".").pop();
@@ -55,7 +58,7 @@ async function parseFile(file:File){
 
 export async function GET(request:NextRequest){
  const auth=await requireAdmin(); if(!auth.ok)return json({success:false,message:auth.message},auth.status);
- const sql=database(); const batchId=request.nextUrl.searchParams.get("batchId");
+ const sql=database(); if(!sql)return databaseUnavailable(); const batchId=request.nextUrl.searchParams.get("batchId");
  try{
   if(batchId){
    if(!/^[0-9a-f-]{36}$/i.test(batchId))return json({success:false,message:"সঠিক Batch ID দিন।"},422);
@@ -74,6 +77,7 @@ export async function GET(request:NextRequest){
 export async function POST(request:NextRequest){
  const auth=await requireAdmin(); if(!auth.ok)return json({success:false,message:auth.message},auth.status);
  const sql=database();
+ if(!sql)return databaseUnavailable();
  try{
   if(request.headers.get("content-type")?.includes("multipart/form-data")){
    const form=await request.formData(); const file=form.get("file");
