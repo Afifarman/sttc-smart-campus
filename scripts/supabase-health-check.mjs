@@ -4,10 +4,16 @@ const API_BASE = "https://api.supabase.com";
 const DEFAULT_PROJECT_REF = "axwbzkneotfyvcnodrbu";
 
 async function requestJson(url, token, fetchImpl) {
+  // GitHub Secrets are sometimes saved with the "Bearer " prefix. The
+  // Management API expects the prefix exactly once, so normalize it here.
+  const accessToken = String(token || "").trim().replace(/^Bearer\\s+/i, "");
+  if (!accessToken || /\\s/.test(accessToken)) {
+    throw new Error("SUPABASE_ACCESS_TOKEN must contain only the Supabase personal access token (without extra whitespace).");
+  }
   const response = await fetchImpl(url, {
     method: "GET",
     headers: {
-      authorization: `Bearer ${token}`,
+      authorization: `Bearer ${accessToken}`,
       accept: "application/json",
       "user-agent": "STTC-Supabase-Monitor/1.0",
     },
