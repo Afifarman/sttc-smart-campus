@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BrandMark from "./BrandMark";
+import FeedbackForm from "./FeedbackForm";
 
 export type SectionKey = "about" | "courses" | "admission" | "notices" | "results" | "gallery" | "virtual-tour" | "feedback" | "contact";
 
@@ -85,7 +86,7 @@ export default function PublicSection({section}:{section:SectionKey}) {
   return <main className="public-shell">
     <header className="public-header"><div className="public-header-inner"><Link href="/" className="public-brand"><BrandMark/><span>STTC <small>SMART CAMPUS</small></span></Link><nav aria-label="পাবলিক নেভিগেশন">{nav.map(([href,label])=><Link key={href} href={href}>{label}</Link>)}</nav><Link className="public-apply" href="/admission">আবেদন করুন ↗</Link></div></header>
     <section className="public-hero"><div className="public-container"><p className="public-eyebrow">{page.eyebrow} · STTC RANGPUR</p><h1>{page.title}</h1><p>{page.intro}</p><div className="public-crumb"><Link href="/">হোম</Link><span>/</span><span>{page.title}</span></div></div></section>
-    <section className="public-content public-container">{section === "contact" ? <>
+    <section className="public-content public-container">{section === "feedback" ? <FeedbackForm /> : section === "contact" ? <>
       <div className="contact-card-grid">
         <article className="public-card contact-card">
           <span className="public-card-number">01 / ABOUT</span>
