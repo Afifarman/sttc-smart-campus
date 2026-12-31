@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -15,7 +16,8 @@ export default function FeedbackForm() {
     if (state === "submitting") return;
     setState("submitting");
     setMessage("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload = {
       category,
       fullName: String(form.get("fullName") ?? ""),
@@ -35,7 +37,7 @@ export default function FeedbackForm() {
       if (!response.ok || !result.ok) throw new Error(result.error || "জমা দেওয়া যায়নি। আবার চেষ্টা করুন।");
       setSubmissionCode(result.submissionCode || "");
       setState("success");
-      event.currentTarget.reset();
+      formElement.reset();
       setCategory("suggestion");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
