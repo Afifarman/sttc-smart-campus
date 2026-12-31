@@ -10,7 +10,7 @@ export type FeedbackPayload = {
 function optionalText(value: unknown, field: string, maxLength: number): string | null {
   if (value === undefined || value === null || value === "") return null;
   if (typeof value !== "string") throw new Error(field + " সঠিক নয়।");
-  const normalized = value.trim().replace(/\\s+/g, " ");
+  const normalized = value.trim().replace(/\s+/g, " ");
   if (normalized.length > maxLength) throw new Error(field + " সর্বোচ্চ " + maxLength + " অক্ষর হতে পারে।");
   return normalized || null;
 }
@@ -32,13 +32,13 @@ export function parseFeedbackPayload(input: unknown): FeedbackPayload {
   }
   const fullName = optionalText(data.fullName, "নাম", 100);
   const contact = optionalText(data.contact, "যোগাযোগ", 254);
-  if (contact && contact.length > 0 && !/^(?:[^\\s@]+@[^\\s@]+\\.[^\\s@]+|\\+?[0-9][0-9\\s()-]{7,18})$/.test(contact)) {
+  if (contact && !/^(?:[^\s@]+@[^\s@]+\.[^\s@]+|\+?[0-9][0-9\s()-]{7,18})$/.test(contact)) {
     throw new Error("সঠিক ইমেইল অথবা মোবাইল নম্বর লিখুন।");
   }
   if (data.message === undefined || typeof data.message !== "string") {
     throw new Error("বিস্তারিত লিখুন।");
   }
-  const message = data.message.trim().replace(/\\r\\n/g, "\\n");
+  const message = data.message.trim().replace(/\r\n/g, "\n");
   if (message.length < 10) throw new Error("বিস্তারিত কমপক্ষে ১০ অক্ষরের হতে হবে।");
   if (message.length > 3000) throw new Error("বিস্তারিত সর্বোচ্চ ৩০০০ অক্ষর হতে পারে।");
   if (data.consent !== true) throw new Error("তথ্য জমা দিতে সম্মতি প্রয়োজন।");
