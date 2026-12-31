@@ -71,24 +71,21 @@ export async function POST(request: NextRequest) {
     const sql = neon(connectionString);
     const rows = await sql`
       SELECT
-        s.full_name AS student_name,
-        s.registration_number,
-        r.exam_name,
-        r.exam_year,
-        r.course_name,
-        r.batch_name,
-        r.grade,
-        r.gpa,
-        r.outcome,
-        r.certificate_number,
-        r.published_at
-      FROM public.results AS r
-      INNER JOIN public.result_students AS s ON s.id = r.student_id
-      WHERE upper(s.registration_number) = ${validation.value.registrationNumber}
-        AND r.exam_year = ${validation.value.examYear}
-        AND r.publication_status = 'published'
-        AND r.published_at IS NOT NULL
-      ORDER BY r.published_at DESC, r.created_at DESC
+        student_name,
+        registration_number,
+        exam_name,
+        exam_year,
+        course_name,
+        batch_name,
+        grade,
+        gpa,
+        outcome,
+        certificate_number,
+        published_at
+      FROM public.published_results_public
+      WHERE upper(registration_number) = ${validation.value.registrationNumber}
+        AND exam_year = ${validation.value.examYear}
+      ORDER BY published_at DESC
       LIMIT 10
     `;
 
