@@ -11,7 +11,14 @@ export function getPublicResultsDatabaseConfig(
   try {
     const parsed = new URL(connectionString);
     const validProtocol = parsed.protocol === "postgres:" || parsed.protocol === "postgresql:";
-    if (!validProtocol || !parsed.hostname || !parsed.username || !parsed.password || !parsed.pathname || parsed.pathname === "/") {
+    if (
+      !validProtocol ||
+      !parsed.hostname ||
+      !parsed.username ||
+      !parsed.password ||
+      !parsed.pathname ||
+      parsed.pathname === "/"
+    ) {
       return { status: "invalid" };
     }
   } catch {
