@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const sql = readFileSync(new URL("../supabase/migrations/20261229150000_phase3_erp_crud.sql", import.meta.url), "utf8");
+const sql = readFileSync(new URL("../supabase/migrations/20261230053823_phase3_erp_crud.sql", import.meta.url), "utf8");
 
 test("all SQL function bodies use paired dollar delimiters", () => {
   assert.doesNotMatch(sql, /\bas \$(?!\$)/i, "function bodies must open with a paired $$ delimiter");

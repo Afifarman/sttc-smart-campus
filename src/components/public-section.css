@@ -54,3 +54,44 @@
  .contact-facts{grid-template-columns:1fr 1fr}
  .contact-card{padding:17px}
 }
+
+
+/* Feedback form: responsive, accessible and clear submission states */
+.feedback-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:22px;align-items:start}
+.feedback-intro-card,.feedback-form-card{min-width:0;background:#fff;border:1px solid #e2e8e5;border-radius:16px;padding:clamp(22px,3vw,34px);box-shadow:0 8px 24px rgba(16,44,58,.035)}
+.feedback-intro-card{background:#102c3a;color:#fff}
+.feedback-intro-card h2{font-size:clamp(23px,3vw,32px);line-height:1.5;margin:17px 0 12px}
+.feedback-intro-card>p,.feedback-intro-card li{color:#d2ddd8;font-size:13px;line-height:1.95}
+.feedback-intro-card ul{padding-left:20px;margin:22px 0}
+.feedback-intro-card li+li{margin-top:8px}
+.feedback-privacy{display:grid;gap:6px;padding:15px;margin-top:26px;border:1px solid #ffffff2b;border-radius:10px;background:#ffffff0b}
+.feedback-privacy strong{color:#e7b968;font-size:12px}
+.feedback-privacy span{font-size:12px;line-height:1.8;color:#d2ddd8}
+.feedback-form-heading{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid #edf0ee}
+.feedback-form-heading h2{font-size:24px;margin:10px 0 3px}
+.feedback-form-heading p{font-size:12px;color:#64748b;margin:0}
+.feedback-two-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feedback-field{display:grid;gap:7px;margin-bottom:18px;font-size:13px;font-weight:700;color:#173947}
+.feedback-field>span{font:500 10px Manrope,Inter,sans-serif;color:#84918d}
+.feedback-field input,.feedback-field select,.feedback-field textarea{width:100%;min-width:0;border:1px solid #dce5e0;border-radius:8px;background:#fbfcfb;padding:12px 13px;color:#102c3a;font:400 13px 'Noto Sans Bengali','Hind Siliguri',sans-serif;outline:none}
+.feedback-field textarea{resize:vertical;min-height:150px;line-height:1.8}
+.feedback-field input:focus,.feedback-field select:focus,.feedback-field textarea:focus{border-color:#176b62;box-shadow:0 0 0 3px #176b6218}
+.feedback-consent{display:flex;align-items:flex-start;gap:10px;margin:2px 0 18px;color:#64748b;font-size:11px;line-height:1.8}
+.feedback-consent input{width:16px;height:16px;flex:0 0 auto;margin:2px 0 0;accent-color:#176b62}
+.feedback-honeypot{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.feedback-submit{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;padding:12px 18px;border:0;border-radius:8px;background:#176b62;color:#fff;font:700 12px 'Noto Sans Bengali','Hind Siliguri',sans-serif;cursor:pointer}
+.feedback-submit:hover{background:#12564f}
+.feedback-submit:disabled{opacity:.65;cursor:wait}
+.feedback-submit span{color:#e7b968;font-size:17px}
+.feedback-form-footnote{font-size:11px;color:#84918d;margin:14px 0 0}
+.feedback-form-footnote a{color:#176b62;text-decoration:underline;text-underline-offset:3px}
+.feedback-error{padding:11px 13px;margin:0 0 14px;border-radius:8px;background:#fff1f0;color:#a52a22;font-size:12px;line-height:1.7}
+.feedback-success{padding:22px 0;text-align:center}
+.feedback-success>span{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 14px;border-radius:50%;background:#e8f5ed;color:#21865a;font-size:25px;font-weight:800}
+.feedback-success h3{font-size:21px;margin:0 0 8px}
+.feedback-success p{font-size:12px;line-height:1.8;color:#64748b}
+.feedback-reference{margin:17px 0!important;padding:12px;background:#edf2ef;border-radius:8px;color:#173947!important}
+.feedback-reference strong{font-family:Manrope,Inter,sans-serif;letter-spacing:.05em}
+.feedback-success .feedback-submit{margin-top:10px}
+@media(max-width:800px){.feedback-layout{grid-template-columns:1fr}.feedback-intro-card{order:2}.feedback-form-card{order:1}}
+@media(max-width:620px){.feedback-layout{gap:14px}.feedback-intro-card,.feedback-form-card{padding:20px}.feedback-two-fields{grid-template-columns:1fr;gap:0}.feedback-submit{width:100%}}
