@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const migration = readFileSync(new URL("../supabase/migrations/20261229150000_phase3_erp_crud.sql", import.meta.url), "utf8");
+const migration = readFileSync(new URL("../supabase/migrations/20261230053823_phase3_erp_crud.sql", import.meta.url), "utf8");
 const actions = readFileSync(new URL("../src/app/erp/actions.ts", import.meta.url), "utf8");
 const modules = readFileSync(new URL("../src/app/erp/module-config.ts", import.meta.url), "utf8");
 
