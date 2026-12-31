@@ -97,7 +97,7 @@ export async function POST(request: NextRequest) {
     `;
 
     if (rows.length === 0) {
-      // Do not reveal whether a draft or private record exists.
+      // Deliberately do not reveal whether an unpublished/private record exists.
       return json({
         success: false,
         code: "RESULT_NOT_FOUND",
