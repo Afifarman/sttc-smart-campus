@@ -13,7 +13,7 @@ test("rejects malformed and non-Postgres database URLs", () => {
   assert.deepEqual(getPublicResultsDatabaseConfig("postgresql://user@db.example.com/db"), { status: "invalid" });
 });
 
-test("accepts a valid Postgres URL without modifying its credentials", () => {
+test("accepts a valid Postgres URL without modifying it", () => {
   const url = "postgresql://readonly:secret@db.example.com/results?sslmode=require";
   assert.deepEqual(getPublicResultsDatabaseConfig(url), { status: "ready", connectionString: url });
 });
