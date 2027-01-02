@@ -14,7 +14,7 @@ export default async function ErpLoginPage({ searchParams }: { searchParams: Pro
       <h1>ERP Staff Login</h1>
       <p>অনুমোদিত STTC staff account দিয়ে প্রবেশ করুন।</p>
       {!configured && <div className="erp-form-error" role="alert">Preview environment-এ Supabase URL ও publishable/anon key সেট করা হয়নি।</div>}
-      {params.error && <div className="erp-form-error" role="alert">{params.error === "missing" ? "Email ও password দিন।" : "Login ব্যর্থ হয়েছে। Account ও password যাচাই করুন।"}</div>}
+      {params.error && <div className="erp-form-error" role="alert">{params.error === "missing" ? "Email ও password দিন।" : params.error === "unassigned" ? "Login সফল হলেও এই account-এ সক্রিয় ERP role নেই। Institute administrator-এর মাধ্যমে role অনুমোদন করান।" : params.error === "unavailable" ? "Preview Supabase সংযোগ পাওয়া যাচ্ছে না। Environment configuration যাচাই করুন।" : "Login ব্যর্থ হয়েছে। Account ও password যাচাই করুন।"}</div>}
       <label>Email<input type="email" name="email" autoComplete="username" required /></label>
       <label>Password<input type="password" name="password" autoComplete="current-password" required /></label>
       <button type="submit" disabled={!configured}>Sign in securely</button>
