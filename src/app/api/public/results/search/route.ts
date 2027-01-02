@@ -74,8 +74,6 @@ export async function POST(request: NextRequest) {
 
   try {
     const sql = neon(databaseConfig.connectionString);
-    // Query only the restricted public view. The Preview reader intentionally
-    // has no SELECT access to the underlying student or result tables.
     const rows = await sql`
       SELECT
         student_name,
